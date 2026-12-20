@@ -16,7 +16,7 @@ verify. Spec = the hub's `docs/designs/strata.md` (branch `design/strata`, draft
   on every reference screen), every row of the spec's contrast proof, dark and override screens,
   CSP, skins, shell, design options, motion and reduced motion, tilt, flourish (physics,
   lifecycle, lazy loading, 8 KB budget), tokens.css, fonts, package manifest, type-level tests.
-- Gate results and coverage: see RELEASE-READINESS.md (R1, R2).
+- Gate (2026-12-21, after `npm ci`, through the slot runner): `npm run ci` green 3× in a row, 220 tests each, coverage 98.52 / 93.18 / 97.7 / 100 (thresholds 90/90/85/90); `npm audit --omit=dev` 0 vulnerabilities; the built blocks chunk is 4.6 KB gzipped (budget 8 KB). Recorded in RELEASE-READINESS.md.
 
 ## Versioning
 
