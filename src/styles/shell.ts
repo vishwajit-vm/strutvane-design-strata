@@ -2,6 +2,10 @@
  * Strata's shell CSS: the frame, the paper sidebar, the floating top-bar pill, the page header,
  * the account screens' frame, and the drawer below 1024 px (spec §8.1).
  *
+ * The top bar is sticky, so every focusable element keeps an 88 px `scroll-margin-top`: a control
+ * focused by keyboard is never scrolled under the bar (WCAG 2.4.11). The spec puts
+ * `scroll-padding-top` on the scroller, but the scroller is the document, outside the design root.
+ *
  * The overflow rule (no sideways scroll at 375 px) is built in: every column that holds page
  * content has `min-width: 0`, widths above a phone use `min()`, and wide things (tables) scroll
  * inside their own positioned box.
@@ -14,7 +18,8 @@ import { R } from './base.ts'
 export const SHELL_CSS: string = `
 ${R} .strata-shell{display:grid;grid-template-columns:var(--sv-sidebar-width) minmax(0,1fr);min-height:100vh;min-height:100dvh}
 ${R} .strata-shell-nav{min-width:0;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;scrollbar-width:thin;background:var(--sv-surface);border-right:2px solid var(--strata-outline)}
-${R} .strata-shell-body{min-width:0;display:flex;flex-direction:column;scroll-padding-top:88px}
+${R} .strata-shell-body{min-width:0;display:flex;flex-direction:column}
+${['a', 'button', 'input', 'select', 'textarea', 'summary', '[tabindex]'].map((el) => `${R} ${el}`).join(',')}{scroll-margin-top:88px}
 ${R} .strata-shell-body>main{flex:1;width:100%;min-width:0;max-width:min(100%,1440px);margin:0 auto;padding:24px;outline:none}
 ${R} main{min-width:0}
 ${R} .strata-scrim{position:fixed;inset:0;z-index:var(--strata-z-scrim);background:var(--sv-overlay);animation:strata-fade var(--strata-dur-base) var(--strata-ease-out)}

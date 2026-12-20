@@ -67,6 +67,20 @@ const OPTION_KEYS: readonly string[] = Object.freeze(['icons', 'flourish', 'tilt
 const FLOURISHES: readonly string[] = Object.freeze(['none', 'blocks'])
 const ICON_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
+/**
+ * Whether a value can be rendered as a React component: a function (a plain or class component)
+ * or one of React's component objects (`memo`, `forwardRef`, `lazy`), which carry `$typeof`.
+ * A plain object passes neither and would crash the admin the first time the icon is drawn.
+ */
+function isComponent(value: unknown): boolean {
+  if (typeof value === 'function') return true
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof Reflect.get(value, '$$typeof') === 'symbol'
+  )
+}
+
 /** Every problem with a set of extra icons, or `[]`. */
 function iconProblems(icons: unknown): string[] {
   if (icons === undefined) return []
@@ -76,9 +90,7 @@ function iconProblems(icons: unknown): string[] {
   for (const [name, component] of Object.entries(icons)) {
     if (!ICON_NAME.test(name))
       problems.push(`icon name "${name}" must be a Tabler name: lowercase words joined by dashes`)
-    const drawable =
-      typeof component === 'function' || (typeof component === 'object' && component !== null)
-    if (!drawable) problems.push(`icons["${name}"] must be a component`)
+    if (!isComponent(component)) problems.push(`icons["${name}"] must be a component`)
   }
   return problems
 }
@@ -121,9 +133,23 @@ export function strataOptionProblems(options: unknown): string[] {
  * export const design = createStrata({ icons: { plane: IconPlane }, flourish: 'blocks' })
  */
 export function createStrata(options: StrataOptions = {}): Design {
-  const problems = strataOptionProblems(options)
+  // Read every option once: what is checked is exactly what is used (no getter can answer the
+  // check one thing and the build another).
+  const snapshot: StrataOptions =
+    typeof options === 'object' && options !== null && !Array.isArray(options)
+      ? {
+          ...options,
+          ...(options.icons !== undefined &&
+          typeof options.icons === 'object' &&
+          options.icons !== null &&
+          !Array.isArray(options.icons)
+            ? { icons: { ...options.icons } }
+            : {}),
+        }
+      : options
+  const problems = strataOptionProblems(snapshot)
   if (problems.length > 0) throw new StrataOptionsError(problems)
-  const Icon = createIcon(Object.freeze({ ...STRATA_ICONS, ...options.icons }))
+  const Icon = createIcon(Object.freeze({ ...STRATA_ICONS, ...snapshot.icons }))
   return defineDesign({
     name: 'strata',
     description: 'Bold, clear and clean: ink outlines, paper layers and one confident accent.',
@@ -132,10 +158,10 @@ export function createStrata(options: StrataOptions = {}): Design {
     defaults: STRATA_DEFAULTS,
     fonts: STRATA_FONTS,
     shell: {
-      Shell: createShell({ tilt: options.tilt !== false }),
+      Shell: createShell({ tilt: snapshot.tilt !== false }),
       Sidebar,
       TopBar,
-      AuthLayout: createAuthLayout({ flourish: options.flourish ?? 'none' }),
+      AuthLayout: createAuthLayout({ flourish: snapshot.flourish ?? 'none' }),
       PageHeader,
     },
     skins: {

@@ -88,6 +88,19 @@ function cardOf(
   return card
 }
 
+/**
+ * Whether `selector` parses. An invalid one (from an app's own `selector` option) would throw on
+ * every pointer move; checking once lets the hook attach nothing instead.
+ */
+function validSelector(root: Element, selector: string): boolean {
+  try {
+    root.matches(selector)
+    return true
+  } catch {
+    return false
+  }
+}
+
 /** Remove the tilt variables from a card, so it eases back to flat. */
 function reset(card: HTMLElement): void {
   card.style.removeProperty('--strata-rx')
@@ -113,7 +126,8 @@ export function usePointerTilt(
   useEffect(() => {
     const root = ref.current
     const view = root?.ownerDocument.defaultView ?? undefined
-    if (!root || !view || !enabled || !tiltAllowed(view)) return undefined
+    if (!root || !view || !enabled || !tiltAllowed(view) || !validSelector(root, selector))
+      return undefined
     let active: HTMLElement | undefined
     let frame = 0
     let last: { readonly x: number; readonly y: number } | undefined

@@ -75,7 +75,7 @@ function rule(selector: string, lines: readonly string[]): string {
  * The whole `tokens.css` text.
  *
  * @example
- * buildTokensCss().includes('--strata-bg: #f4efe6;') // true
+ * buildTokensCss().startsWith('/* @strutvane/design-strata tokens.css') // true
  */
 export function buildTokensCss(): string {
   const light = [

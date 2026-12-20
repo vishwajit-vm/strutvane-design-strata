@@ -26,16 +26,18 @@ export const MOVING: readonly string[] = Object.freeze([
   '.strata-brand-mark',
   '.strata-close',
   '[data-sv-part="home-sections"] a',
+  '[data-sv-part="home-sections"] a::after',
   '[data-sv-part="pagination"] .strata-btn',
   '[data-sv-part="screen-tab"]',
   '[data-sv-part="form-error"]',
+  '.strata-btn .strata-icon',
+  '.strata-close .strata-icon',
 ])
 
 /** The reduced-motion block: no animation, instant transitions, no travel. */
 export const REDUCED_MOTION_CSS: string = `@media (prefers-reduced-motion:reduce){
 ${R} *,${R} *::before,${R} *::after{animation:none !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}
-${R} :is(${MOVING.join(',')}):is(:hover,:active,:focus-visible){transform:none !important}
-${R} .strata-tilt{transform:none !important}
+${MOVING.map((selector) => `${R} ${selector}`).join(',')}{transform:none !important}
 }`
 
 /** Keyframes plus the reduced-motion block. */

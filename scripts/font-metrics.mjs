@@ -151,7 +151,10 @@ export function woff2Tables(file) {
     if (transformed) [length, offset] = base128(file, offset)
     directory.push({ tag, length })
   }
-  const data = brotliDecompressSync(file.subarray(offset, offset + compressedLength))
+  // Bounded: a font is a few hundred KB; a corrupt or hostile file must not inflate without limit.
+  const data = brotliDecompressSync(file.subarray(offset, offset + compressedLength), {
+    maxOutputLength: 16 * 1024 * 1024,
+  })
   /** @type {Map<string, Buffer>} */
   const tables = new Map()
   let at = 0

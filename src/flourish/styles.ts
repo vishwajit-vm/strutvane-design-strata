@@ -40,7 +40,7 @@ export function flourishCss(scope = ''): string {
 
 /**
  * The flourish's CSS for pages without the design root (the docs site): load it after
- * `tokens.css`, for example in a `<style>` element your CSP allows or in your own CSS file.
+ * `tokens.css`, for example in your own CSS file, or in a style element your CSP allows.
  *
  * @example
  * import { FLOURISH_CSS } from '@strutvane/design-strata/flourish'

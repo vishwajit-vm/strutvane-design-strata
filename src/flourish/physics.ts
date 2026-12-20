@@ -37,7 +37,10 @@ const MAX_DT = 1 / 30
 /**
  * Advance every body by `dt` seconds (capped at 1/30 s): gravity, movement, then the walls, the
  * floor and block-on-block collisions, resolved along the axis of least overlap. Mutates `bodies`
- * and returns whether anything is still moving.
+ * and returns whether anything is still moving: whether any block actually travelled faster than
+ * {@link REST_SPEED} in this step. (Measured by displacement, not velocity: a block resting on
+ * another keeps gaining speed from gravity and losing it to the collision every step, so its
+ * velocity never settles while its position does.)
  *
  * @example
  * const moving = step(bodies, 1 / 60, { width: 400, height: 300, size: 64 })
@@ -47,6 +50,7 @@ export function step(bodies: Body[], dt: number, bounds: Bounds): boolean {
   const { width, height, size } = bounds
   const floor = Math.max(height - size, 0)
   const right = Math.max(width - size, 0)
+  const before = bodies.map((b) => ({ x: b.x, y: b.y }))
   for (const b of bodies) {
     b.vy += GRAVITY * t
     b.x += b.vx * t
@@ -71,7 +75,11 @@ export function step(bodies: Body[], dt: number, bounds: Bounds): boolean {
       if (a && b) collide(a, b, size, floor)
     }
   }
-  return bodies.some((b) => Math.abs(b.vx) > REST_SPEED || Math.abs(b.vy) > REST_SPEED)
+  if (t === 0) return false
+  return bodies.some((b, i) => {
+    const from = before[i]
+    return from !== undefined && Math.hypot(b.x - from.x, b.y - from.y) / t > REST_SPEED
+  })
 }
 
 /** Push two overlapping boxes apart along the axis of least overlap and trade their speeds. */

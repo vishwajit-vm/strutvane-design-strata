@@ -13,11 +13,13 @@ We aim to:
 
 ## What is in scope
 
-Crisp is a design: React components, CSS and tokens. Relevant issues include anything that lets
-untrusted data break out of the generated stylesheet, an inline style that defeats a strict
-Content Security Policy, or markup that drops the accessibility wiring `@strutvane/ui` hands to a
-slot. Data handling and authorization live in `@strutvane/ui` and the framework.
+Strata is a design: React components, CSS, tokens and one optional decorative animation (the
+"blocks" flourish). Relevant issues include anything that lets untrusted data break out of the
+generated stylesheet (for example through the public override tokens), an inline style attribute
+that defeats a strict Content Security Policy, markup that drops the accessibility wiring
+`@strutvane/ui` hands to a slot, or a font or icon dependency that loads from a third-party host.
+Data handling and authorization live in `@strutvane/ui` and the framework.
 
 ## Supported versions
 
-Crisp is pre-1.0 (plain 0.x releases on the core train). Once 1.0 ships, the supported-versions table and LTS policy will be published here and in the [docs](https://github.com/vishwajit-vm/strutvane/blob/main/docs/10-repositories-publishing-versioning.md).
+Strata is pre-1.0 (plain 0.x releases on the core train). Once 1.0 ships, the supported-versions table and LTS policy will be published here and in the [docs](https://github.com/vishwajit-vm/strutvane/blob/main/docs/10-repositories-publishing-versioning.md).

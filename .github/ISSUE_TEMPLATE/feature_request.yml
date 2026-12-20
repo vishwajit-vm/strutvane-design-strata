@@ -8,7 +8,7 @@ body:
     validations: { required: true }
   - type: textarea
     id: proposal
-    attributes: { label: Proposal, description: How should Crisp solve it? Code sketches welcome. }
+    attributes: { label: Proposal, description: How should Strata solve it? Code sketches welcome. }
   - type: textarea
     id: alternatives
     attributes: { label: Alternatives / prior art }
