@@ -1,0 +1,142 @@
+{
+  "name": "@strutvane/design-strata",
+  "version": "0.4.0",
+  "description": "Strata: the official Strutvane admin design. Bold, clear and clean: ink outlines, paper layers, hard offset shadows and springy motion, light and dark, for the @strutvane/ui Design contract.",
+  "keywords": [
+    "strutvane",
+    "strutvane-design",
+    "react",
+    "admin",
+    "design-system",
+    "design-tokens",
+    "theme",
+    "dark-mode",
+    "accessibility"
+  ],
+  "homepage": "https://github.com/vishwajit-vm/strutvane-design-strata#readme",
+  "bugs": {
+    "url": "https://github.com/vishwajit-vm/strutvane-design-strata/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vishwajit-vm/strutvane-design-strata.git"
+  },
+  "license": "MIT",
+  "author": "The Strutvane Authors",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./flourish": {
+      "types": "./dist/flourish.d.mts",
+      "default": "./dist/flourish.mjs"
+    },
+    "./strata.css": {
+      "types": "./dist/css.d.mts",
+      "default": "./dist/strata.css"
+    },
+    "./fonts.css": {
+      "types": "./dist/css.d.mts",
+      "default": "./dist/fonts.css"
+    },
+    "./tokens.css": {
+      "types": "./dist/css.d.mts",
+      "default": "./dist/tokens.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "DESIGN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "build": "tsdown && node scripts/build-css.mjs",
+    "ci": "biome check . && tsc --noEmit && vitest run --coverage && tsdown && node scripts/build-css.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset publish",
+    "test:perf": "vitest run --config vitest.perf.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource/geist-mono": "5.3.0",
+    "@tabler/icons-react": "3.52.0"
+  },
+  "peerDependencies": {
+    "@strutvane/ui": "^0.5.0",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.7",
+    "@changesets/cli": "3.0.3",
+    "@strutvane/framework": "0.5.0",
+    "@strutvane/ui": "0.5.0",
+    "@tanstack/react-form": "1.33.5",
+    "@tanstack/react-query": "5.107.1",
+    "@tanstack/react-table": "9.3.1",
+    "@tanstack/react-virtual": "3.14.26",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitest/coverage-v8": "5.1.0",
+    "axe-core": "4.14.0",
+    "jsdom": "31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsdown": "0.23.7",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": ">=11.19.0",
+      "onFail": "error"
+    }
+  },
+  "strutvane": {
+    "kind": "design",
+    "id": "strata",
+    "displayName": "Strata",
+    "description": "Bold, clear and clean: ink outlines and paper layers (recommended).",
+    "category": "design",
+    "tags": [
+      "design",
+      "bold",
+      "clear",
+      "light",
+      "dark"
+    ],
+    "compat": "^0.5.0",
+    "docs": "https://github.com/vishwajit-vm/strutvane-design-strata#readme"
+  },
+  "allowScripts": {
+    "esbuild@0.18.20": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": false
+  }
+}
