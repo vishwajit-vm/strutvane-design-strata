@@ -1,0 +1,16 @@
+/*
+ * Strata's fonts, self-hosted: Bricolage Grotesque Variable (display), Inter Variable (text) and
+ * Geist Mono (eyebrows, ids, amounts, key hints), all under the SIL Open Font License 1.1, from
+ * the @fontsource packages this design depends on. Each package ships its OFL licence text.
+ *
+ * Import this file once in your app's entry (`import '@strutvane/design-strata/fonts.css'`); your
+ * bundler (Vite, for a Strutvane app) resolves the package paths and serves the font files from
+ * your own origin, so no third-party font host is contacted and `font-src 'self'` is enough. The
+ * files use `font-display: swap` and are split by unicode-range, so a browser downloads only the
+ * subsets a page uses. Without this file, Strata shows size-matched system fallbacks.
+ */
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+@import "@fontsource/geist-mono/700.css";
