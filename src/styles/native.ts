@@ -27,7 +27,7 @@ import { R } from './base.ts'
 /** The select picker, opted in only where the browser supports it. */
 export const SELECT_PICKER_CSS: string = `@supports (appearance:base-select){
 ${R} .strata-select select,${R} .strata-select select::picker(select){appearance:base-select}
-${R} .strata-select select{display:flex;align-items:center}
+${R} .strata-select select{display:flex;align-items:center;min-inline-size:6rem}
 ${R} .strata-select select::picker-icon{display:none}
 ${R} .strata-select select::picker(select){position-try-order:normal;margin-block:6px;padding:6px;max-block-size:min(20rem,60vh);background:var(--sv-surface);color:var(--sv-fg);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-md);box-shadow:var(--strata-slab-3);scrollbar-width:thin}
 ${R} .strata-select option{display:flex;align-items:center;gap:8px;min-block-size:34px;padding:4px 10px;border-radius:calc(var(--sv-radius-md) - 4px);background:transparent;color:var(--sv-fg);font-weight:500;cursor:pointer;outline:none}
@@ -36,7 +36,7 @@ ${R} .strata-select option:checked{font-weight:700}
 ${R} .strata-select option:hover,${R} .strata-select option:focus-visible{background:var(--strata-hover-fill);color:var(--strata-on-pastel)}
 ${R} .strata-select option:focus-visible{outline:2px solid var(--strata-on-pastel);outline-offset:-2px}
 ${R} .strata-select option:disabled{background:transparent;color:var(--sv-fg-muted);cursor:not-allowed}
-${R} .strata-select-chevron{transition:transform var(--strata-dur-quick) var(--strata-ease-spring)}
+${R} .strata-select-chevron{transition:transform var(--strata-dur-quick) var(--strata-ease-standard)}
 ${R} .strata-select select:open{border-color:var(--strata-outline)}
 ${R} .strata-select select:open+.strata-select-chevron{transform:rotate(180deg)}
 @media (prefers-reduced-motion:no-preference){

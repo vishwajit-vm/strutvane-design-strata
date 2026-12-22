@@ -114,6 +114,109 @@ Not fixable here (reported to the coordinator):
 - Info: toasts (z 70) sit above dialogs (z 50), as the spec's layer table says; on phones a
   full-width toast can cover a dialog's buttons for a moment.
 
+## Polish pass 2026-12-22 (the lead's browser review)
+
+The lead looked at the 9 `@strutvane/ui` reference screens with Strata (light and dark) and said
+the dropdowns don't follow the theme, and to fix everything. Reviewed in the desktop app's
+Chromium (Chrome 156) at 320, 375, 414, 768, 1024, 1280 and 1440 px, both themes; states the
+static gallery can't show were reviewed in the CSS. Tests: `test/polish.test.ts`.
+
+**Fixed here**
+
+- **Select popup** (all screens with a `<select>`, both themes, every width): the native menu
+  opened with the OS's blue highlight. Chromium 135+ now draws a Strata sheet through the
+  customizable select (`appearance: base-select` on the select and `::picker(select)`, behind
+  `@supports`); butter options, a bold checked option with a check, a focus ring on options, the
+  chevron turning while open, pop-in only under `prefers-reduced-motion: no-preference` (the `*`
+  reset can't reach `::picker`), `position-try-order: normal` so it opens below. Sources: Chrome
+  blog "A customizable select" (2025-03-24, Chrome 135); MDN `::picker()` (modified 2026-04-17,
+  "Limited availability": Firefox and Safari don't support it). Elsewhere the native popup stays,
+  themed by `color-scheme` (from ui) and the new `accent-color`.
+- **Disabled buttons** (sign-in, pagination): 55 % opacity made the primary a washed-out pink
+  (light) and a muddy brown (dark). Now flat, `surface-muted` + `fg-muted` (4.5:1) with a dashed
+  outline, for every variant. Spec §8.2 said opacity; this is a deliberate change.
+- **Checkbox** (form, 22 px `--radius`): radius 8.25 px on a 20 px box looked like a radio. Capped
+  at 6 px; `kbd` too. Disabled and invalid checkboxes got their own look.
+- **Record details** (detail, related): the details `dl` drew its own frame inside the Card skin's
+  frame (card in a card, two slabs). Unframed when it is the card's only child.
+- **Relation field** (form-errors, Author): the search box and select stacked oddly with a
+  half-width select. Now side by side, wrapping on phones.
+- **Form header** (form-errors): the page header sits inside the form card; now ruled off.
+- **Filter bar** (list, empty-list, related; 320–640 px): labels and controls split across lines
+  ("Operator" at a line end, its select on the next). Now a label/control grid on phones.
+- **Table**: row hover was `surface-subtle` (1.02:1 on paper, invisible) → `surface-muted`;
+  sortable columns show a faint ↕ before they're sorted; a table that scrolls sideways shows a
+  4 px ink edge on the side with more columns (all widths < table width, e.g. 320–1024 px).
+- **Native pieces**: scrollbar colour, placeholder colour everywhere, caret, autofill (Chrome's
+  pale blue fill with cream text was unreadable in dark), file button, number spinners, search
+  clear, date icon hover, `<details>` markers, `<pre>`.
+- **Touch** (coarse pointers): 44 px controls, nav links, tabs, menu rows, palette options and
+  table actions (36 px before).
+- **320 px**: tighter padding; the top bar's "Theme" label kept for screen readers only so the
+  bar fits; card header margins follow the padding.
+- **Safe areas**: page, drawer, dialogs and toasts respect `env(safe-area-inset-*)`; dialogs and
+  the drawer contain overscroll; dialog buttons share the row on phones.
+- **Palette**: options had no pointer hover; now a quiet fill.
+- **Forced colours**: current page/tab/page number, selected rows, the chosen option, checkboxes,
+  status dots and skeletons relied on fills and slabs that High Contrast removes; now system
+  colours / native checkboxes, focus in `Highlight`.
+- **`prefers-contrast: more`**: hairlines → control outline, muted text → ink, no dot grid.
+- **RTL**: every physical left/right property became logical (select padding and chevron,
+  toasts, sidebar rule, breadcrumbs, top bar, skip link, JSON list, auth hero, table alignment);
+  the back arrow and home-tile arrow mirror (`scale`, so reduced motion can't un-mirror them),
+  the drawer slides from the inline end (new keyframe `strata-drawer-in-end`), nav nudge and the
+  selected-row bar mirror.
+- **Print**: no shell, toolbars, chips or actions; ink on white in both themes (dark re-pointed
+  to `Canvas`/`CanvasText` on `[data-sv-theme]`); no slabs; tables wrap and repeat their header.
+
+**Checked, nothing to change:** no element overflows its screen at 320/375/414/768/1024 px (a
+script over every element of every reference screen, both themes); focus rings (ink in light,
+butter in dark) on every control; reduced motion still covers every animation (test); every
+animation is transform/opacity except the ping/heal rings (box-shadow) and the squiggle
+(background-position), which are paint-only and rare; no `will-change` anywhere;
+`content-visibility` not used on purpose (cards hold focusable controls and slabs, and ui already
+virtualises long tables). Strata's stylesheet text: 62,338 → 78,684 bytes (gzip -9: 9,154 → 11,466); most of the
+growth is the adaptation blocks, which apply only in their media.
+
+**Gate (2026-12-22, agent-reported until the coordinator re-runs it):** `npm run ci` green 3× in a row, 249 tests
+each (220 + 29 new), coverage 98.55 / 93.18 / 97.72 / 100.
+
+**Cross-browser** (MDN browser-compat-data, pages modified 2026): `:has()` Chrome 105 / Firefox
+121 / Safari 15.4; `:dir()` 120 / 49 / 16.4; `:autofill` 110 / 86 (partial) / 15;
+`scrollbar-color` 121 / 64 / 26.2 (ignored before: native scrollbars); `scale` 104 / 72 / 14.1;
+`forced-colors` 89 / 89 / Safari never matches `active`; `prefers-contrast` 96 / 101 / 14.1;
+`::file-selector-button` 89 / 82 / 14.1; `position-try-order` 125 / 148 / 26 (used only inside
+the base-select block). Strata uses no `color-mix()`, container queries or `@layer`.
+
+**Needs `@strutvane/ui` (no workaround here; designs can't change markup)**
+
+1. **Page scrollbar and overscroll in dark:** the provider root is a `div`; `html` keeps
+   `color-scheme: light`, so the document scrollbar (and rubber-band background) stay light in
+   dark mode. ui should set `color-scheme` (and the ground colour) on the document, e.g. a
+   `<meta name="color-scheme">` per theme. A Strata rule can't reach `html` without breaking the
+   "every rule under the root" invariant.
+2. **Numeric columns:** list cells (`td`) carry no type, so numbers (Price) can't be
+   right-aligned with tabular figures. A `data-sv-type` / `data-sv-align` on `th`/`td` would do.
+3. **Enum columns as badges:** Status renders as plain text in lists and details; the Badge skin
+   exists but the list never uses it.
+4. **Long cell values:** cells are `nowrap` (so phones scroll the table instead of wrapping every
+   column); a very long value makes a very wide column. ui should wrap cell content in an
+   element with the full value as `title`/accessible text so a design can truncate with an
+   ellipsis (CSS `max-width` on a `td` is ignored in table layout).
+5. **Native tooltips:** the Back button and others rely on `title` (native, unstyled, not on
+   touch or keyboard). A Tooltip slot would let designs theme it.
+6. **Sticky table header:** the header is sticky inside `.strata-table-scroll`, which is a scroll
+   container (needed for sideways scrolling), so it never sticks to the page. Fixing that needs a
+   ui choice (a max-height table viewport, or a separate sticky header row).
+7. **Drawer close button:** on phones the open drawer covers the top bar's menu button; closing
+   is by scrim tap or Escape only. A close button inside the drawer would help.
+8. **Token resolver reads at-rules:** `customPropertiesFor` in ui 0.5 says at-rules are skipped
+   but its regex reads rules inside `@media` too, so a print-only `--sv-*` on the bare root would
+   leak into the contrast check. Strata writes print values on `[data-sv-theme]`; ui should
+   really skip at-rules.
+9. **Gallery limits:** popovers (Columns), toasts and the drawer's scrim can't be opened in the
+   static gallery (no React handlers); their CSS was reviewed, not clicked.
+
 ## Not done / needs the lead
 
 - **Visual check in a browser** (light, dark, 1440 and 375 px, reduced motion; also how the

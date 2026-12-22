@@ -114,11 +114,22 @@ stands still and tilt is not attached.
   `Ctrl K` hint.
 - **Page header:** mono breadcrumbs, a Bricolage title, actions that wrap below on phones.
 - **Buttons:** primary orange with ink text, secondary paper, ghost (no outline, no slab), danger.
-  A busy button shows a spinner.
+  A busy button shows a spinner. A **disabled** button of any variant is pressed flat (no slab),
+  muted (`surface-muted` fill, `fg-muted` text, 4.5:1) with a dashed `fg-muted` outline, instead of
+  the spec's 55 % opacity, which turned the primary orange into a washed-out pink (and a muddy
+  brown in dark).
 - **Inputs:** cream fields with an ink2 outline; focus adds the ring, an orange slab and a 1 px
-  lift; errors turn the outline and slab red. Checkboxes fill with ink and pop a tick.
+  lift; errors turn the outline and slab red. Checkboxes are rounded squares (radius capped at
+  6 px, so a large `--radius` never makes them look like radios), fill with ink and pop a tick.
+  Autofilled fields take the accent tint with ink text in both themes.
+- **Select popup:** where the browser supports the customizable select (Chromium 135+), the
+  popup is a Strata sheet: paper, ink outline, 4 px slab, options as pills that take butter on
+  hover and keyboard focus, the chosen one bold with a check, the chevron turning while open.
+  Elsewhere the native popup stays, themed only by `color-scheme` and `accent-color`.
 - **Tables:** one outlined sheet; mono uppercase sticky header with a 2 px rule; hairlines between
-  rows; a quiet hover; selection is an accent tint with a 3 px bar.
+  rows; a quiet `surface-muted` hover (the spec's `surface-subtle` was 1.02:1 on paper, invisible);
+  selection is an accent tint with a 3 px bar. Sortable columns show a faint ↕ until sorted. A
+  table wider than its card scrolls inside it, with a 4 px ink edge on the side that has more.
 - **Badges:** mono uppercase pills with a dot and a word (never colour alone).
 - **Cards and widgets:** paper sheets with a 6 px slab; dashboard widgets carry the pastel bands in
   order (a header fill in light, a 6 px band in dark); stat values in Bricolage with tabular
@@ -150,3 +161,20 @@ WCAG 2.2 AA: contrast in both themes at all 24 hues (the kit's pairs and Strata'
 ring with a 2 px offset on every focusable thing, 24 px minimum targets, status never by colour
 alone, reduced motion honoured, no horizontal scroll at 375 px, `scroll-padding-top` so the
 floating top bar never hides a focused element.
+
+## 9. Adapting to the reader
+
+- **Widths:** 320 px (tighter padding, the theme label kept for screen readers only), phones up to
+  640 px (filter bar as label/control pairs, full-width dialog buttons), the drawer below 1024 px,
+  two home tiles across on tablets, the floating top bar from 1024 px, the main column capped at
+  1440 px. Safe-area insets on the page, drawer, dialogs and toasts.
+- **Touch:** on a coarse pointer, controls, nav links, tabs, menu rows and palette options are at
+  least 44 px tall.
+- **Forced colours (Windows High Contrast):** slabs vanish, so the current page, selected rows,
+  chosen options and checkboxes use system colours (`Highlight`, `CanvasText`); focus uses
+  `Highlight`. System colour keywords follow the user's scheme and are not colour literals.
+- **More contrast:** hairlines take the control outline, muted text turns ink, the dot grid goes.
+- **Right to left:** logical properties throughout; back arrows, the home tiles' arrow, the
+  drawer's slide, the nav nudge and the selected-row bar mirror under `:dir(rtl)`.
+- **Print:** no shell, toolbars, chips or actions; ink on white whichever theme is on; no slabs;
+  tables wrap and repeat their header.

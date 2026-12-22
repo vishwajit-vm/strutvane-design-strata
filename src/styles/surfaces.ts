@@ -54,7 +54,7 @@ ${R} .strata-table th[aria-sort="none"] button>span[aria-hidden="true"]::after{c
 ${R} .strata-table th[aria-sort="none"] button:hover>span[aria-hidden="true"]::after{opacity:1}
 ${R} .strata-table th[aria-sort="ascending"] button>span[aria-hidden="true"],${R} .strata-table th[aria-sort="descending"] button>span[aria-hidden="true"]{color:var(--sv-accent-text)}
 ${R} .strata-table tbody tr{transition:background-color var(--strata-dur-instant) var(--strata-ease-standard)}
-${R} .strata-table tbody tr:hover{background:var(--sv-surface-subtle)}
+${R} .strata-table tbody tr:hover{background:var(--sv-surface-muted)}
 ${R} .strata-table tbody tr[aria-selected="true"]{background:var(--sv-accent-subtle);box-shadow:inset 3px 0 0 var(--sv-accent)}
 ${R} .strata-table tbody tr[aria-selected="true"]:dir(rtl){box-shadow:inset -3px 0 0 var(--sv-accent)}
 ${R} .strata-table td a{color:var(--sv-fg);font-weight:600;text-decoration:none}

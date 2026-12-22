@@ -156,6 +156,13 @@ describe('states', () => {
     expect(body(CSS, `${ROOT} kbd`)).toContain('border-radius:min(var(--sv-radius-sm),6px)')
   })
 
+  it('a hovered table row is visible (surface-subtle was 1.02:1 on paper), still never butter', () => {
+    expect(CSS).toContain(
+      `${ROOT} .strata-table tbody tr:hover{background:var(--sv-surface-muted)}`,
+    )
+    // Muted text keeps 4.5:1 on it (fgMuted on surfaceMuted, test/tokens.test.ts).
+  })
+
   it('a palette option answers the pointer before it is the active option', () => {
     expect(CSS).toContain(
       `${ROOT} [data-sv-part="palette-list"] [role="option"]:hover{background:var(--sv-surface-subtle);border-color:var(--sv-border)}`,
@@ -253,6 +260,13 @@ describe('accessibility modes', () => {
     expect(FORCED_COLORS_CSS).toContain('tr[aria-selected="true"]')
     expect(FORCED_COLORS_CSS).toContain('.strata-checkbox input{appearance:auto;')
     expect(FORCED_COLORS_CSS).toContain(':focus-visible{outline-color:Highlight}')
+  })
+
+  it('system colour keywords appear only where the user’s scheme rules: forced colours and print', () => {
+    const rest = CSS.replace(FORCED_COLORS_CSS, '').replace(PRINT_CSS, '')
+    expect(rest).not.toMatch(
+      /\b(?:Canvas|CanvasText|Highlight|HighlightText|GrayText|ButtonText)\b/,
+    )
   })
 
   it('more contrast: hairlines and muted text step up', () => {

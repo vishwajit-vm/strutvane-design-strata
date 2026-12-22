@@ -37,7 +37,7 @@ Tooling has no `design-strata` sync target yet: the synced files were copied byt
 - `src/icons.ts`: the curated Tabler icon map (same names as Crisp), deep imports only.
 - `src/shell/`: `createShell({ tilt })`, Sidebar, TopBar, `createAuthLayout({ flourish })`, PageHeader. `src/skins/`: Button, Icon, form controls, surfaces, overlays.
 - `src/illustrations.tsx`: layered drawings and the brand mark (CSS classes only).
-- `src/styles/`: the stylesheet string (base + derived `--strata-*` vars, motion + reduced motion, shell, controls, surfaces, behaviour parts, admin screens), scoped to `[data-sv-design="strata"]`.
+- `src/styles/`: the stylesheet string (base + derived `--strata-*` vars, motion + reduced motion, shell, controls, `native.ts` (the select picker behind `@supports (appearance: base-select)`, autofill, scrollbars, file button), surfaces, behaviour parts, admin screens, `adapt.ts` (touch, 320 px, forced colours, more contrast, RTL, print)), scoped to `[data-sv-design="strata"]`.
 - `src/flourish/`: the opt-in blocks (`./flourish` entry; physics, component, CSS). Lazy-loaded by the auth layout.
 - `src/tokens-css.ts`: the text of `dist/tokens.css` (plain `--strata-*` for the docs site).
 - `src/design.ts`: `createStrata({ icons, flourish, tilt })`, `strata`, `StrataOptionsError`.
@@ -49,7 +49,7 @@ Tooling has no `design-strata` sync target yet: the synced files were copied byt
 - Every pair in the spec's contrast proof holds at all 24 hues (`test/tokens.test.ts`); ink text on orange.
 - Every animation and transition is on a descendant of the root, and the reduced-motion block covers it; hover travel is listed in `MOVING` (`test/motion.test.ts`).
 - No inline `style` attributes, `<style>` elements or HTML injection in `src/` (CSP, decision 119); CSSOM writes only via refs.
-- Every rule scoped to the Strata root; no `@import` or `url()`; `!important` only in the reduced-motion block; every `--strata-*` read is declared.
+- Every rule scoped to the Strata root; no `@import` or `url()`; `!important` only in the reduced-motion block; every `--strata-*` read is declared. System colour keywords (`Canvas`, `CanvasText`, `Highlight`, `GrayText`) appear only in the forced-colours and print blocks; print re-points `--sv-*` on `[data-sv-theme]`, never the bare root (ui 0.5's token resolver reads rules inside at-rules). Physical left/right properties are gone except the palette list's symmetric bleed (`test/polish.test.ts`).
 - The flourish source stays under 8 KB gzipped and never loads unless `flourish: 'blocks'` and a wide screen.
 
 ## Boundaries
