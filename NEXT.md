@@ -214,7 +214,11 @@ the base-select block). Strata uses no `color-mix()`, container queries or `@lay
    but its regex reads rules inside `@media` too, so a print-only `--sv-*` on the bare root would
    leak into the contrast check. Strata writes print values on `[data-sv-theme]`; ui should
    really skip at-rules.
-9. **Gallery limits:** popovers (Columns), toasts and the drawer's scrim can't be opened in the
+9. **Select content:** in base-select mode a long choice wraps to two lines inside the closed
+   select (Chromium makes it a flex box; `text-overflow` can't apply). Rendering
+   `<button><selectedcontent></selectedcontent></button>` as the select's first child would let a
+   design end it with an ellipsis (MDN "Customizable select elements").
+10. **Gallery limits:** popovers (Columns), toasts and the drawer's scrim can't be opened in the
    static gallery (no React handlers); their CSS was reviewed, not clicked.
 
 ## Not done / needs the lead

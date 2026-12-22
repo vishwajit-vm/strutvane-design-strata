@@ -71,6 +71,8 @@ describe('the select popup follows the theme (the lead’s screenshot)', () => {
     )
     expect(SELECT_PICKER_CSS).toContain(`${ROOT} .strata-select option:checked{font-weight:700}`)
     // The duplicate browser arrow goes; Strata's chevron turns while the picker is open.
+    // A long choice wraps (no ellipsis without <selectedcontent>), so it needs room inside.
+    expect(SELECT_PICKER_CSS).toContain('min-inline-size:6rem;padding-block:4px}')
     expect(SELECT_PICKER_CSS).toContain('::picker-icon{display:none}')
     expect(SELECT_PICKER_CSS).toContain(
       'select:open+.strata-select-chevron{transform:rotate(180deg)}',
