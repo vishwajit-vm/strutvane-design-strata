@@ -120,6 +120,8 @@ export const STRATA_KEYFRAMES: Readonly<Record<string, string>> = Object.freeze(
   'strata-fade': '0%{opacity:0}',
   // Not in the portfolio: the sidebar drawer's slide (spec §7.4, "translateX(-100%) → 0").
   'strata-drawer-in': '0%{transform:translateX(-100%)}',
+  // The same slide from the inline end, for right-to-left pages (`:dir(rtl)`).
+  'strata-drawer-in-end': '0%{transform:translateX(100%)}',
   // Not in the portfolio: the checkbox tick (spec §7.4, "scale(.6) → 1").
   'strata-tick': '0%{transform:scale(.6)}',
   'strata-squig': 'to{background-position:40px 0}',

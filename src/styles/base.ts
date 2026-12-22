@@ -102,13 +102,13 @@ ${R} a{color:var(--sv-accent-text);font-weight:600;text-decoration:underline;tex
 ${R} a:hover{color:var(--sv-fg)}
 ${R} mark{background:var(--sv-mark);color:var(--sv-mark-fg);border-radius:4px;padding:0 .15em}
 ${R} code,${R} samp,${R} .strata-mono{font-family:var(--sv-font-mono);font-size:0.8125rem;font-weight:500;font-variant-numeric:tabular-nums}
-${R} kbd{display:inline-flex;align-items:center;min-height:20px;padding:2px 6px;font-family:var(--sv-font-mono);font-size:0.6875rem;font-weight:600;line-height:1;letter-spacing:0.02em;color:var(--sv-fg);background:var(--sv-surface);border:1.5px solid var(--strata-outline);border-radius:var(--sv-radius-sm);box-shadow:var(--strata-slab-1)}
+${R} kbd{display:inline-flex;align-items:center;min-height:20px;padding:2px 6px;font-family:var(--sv-font-mono);font-size:0.6875rem;font-weight:600;line-height:1;letter-spacing:0.02em;color:var(--sv-fg);background:var(--sv-surface);border:1.5px solid var(--strata-outline);border-radius:min(var(--sv-radius-sm),6px);box-shadow:var(--strata-slab-1)}
 ${R} hr{border:0;border-top:1px solid var(--sv-border);margin:calc(var(--sv-space) * 4) 0}
 ${R} .strata-eyebrow{font-family:var(--sv-font-mono);font-size:0.6875rem;font-weight:700;line-height:1.2;letter-spacing:0.14em;text-transform:uppercase;color:var(--sv-fg-muted)}
 ${R} .strata-display-xl{font-family:var(--strata-font-display);font-size:clamp(3rem,1.6rem + 6vw,6.125rem);font-weight:800;line-height:0.9;letter-spacing:-0.045em}
 ${R} .strata-display-l{font-family:var(--strata-font-display);font-size:clamp(2.25rem,1.5rem + 3vw,3.5rem);font-weight:800;line-height:0.95;letter-spacing:-0.04em}
 ${R} [data-sv-part="skip-link"]{position:absolute;left:-9999px;top:0;z-index:var(--strata-z-skip);padding:8px 16px;background:var(--sv-surface);color:var(--sv-fg);font-weight:600;text-decoration:none;border:2px solid var(--strata-outline);border-radius:var(--strata-pill);box-shadow:var(--strata-slab-2)}
-${R} [data-sv-part="skip-link"]:focus{position:fixed;left:12px;top:12px}
+${R} [data-sv-part="skip-link"]:focus{position:fixed;left:auto;inset-inline-start:12px;top:12px}
 ${R} [data-sv-part="visually-hidden"]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 ${R} .strata-icon{flex:none;display:inline-block;vertical-align:middle;stroke-width:2}
 ${R} .strata-icon-md{width:20px;height:20px}

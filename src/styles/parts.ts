@@ -55,7 +55,9 @@ ${R} [data-sv-part="pagination"]{display:flex;flex-wrap:wrap;align-items:center;
 ${R} [data-sv-part="pagination"] .strata-btn{min-width:var(--sv-control-height);font-variant-numeric:tabular-nums}
 ${R} [data-sv-part="pagination"] [aria-current="page"]{background:var(--sv-fg);color:var(--sv-surface);box-shadow:var(--strata-slab-1)}
 ${R} [data-sv-part="pagination"] select{width:auto}
+${R} [data-sv-part="pagination"]>span:last-child{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;margin-inline-start:auto;font-family:var(--sv-font-sans);color:var(--sv-fg)}
 ${R} [data-sv-part="details"]{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 24px;margin:0;padding:20px;background:var(--sv-surface);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-lg);box-shadow:var(--strata-slab-5)}
+${R} .strata-card>[data-sv-part="details"]:only-child{padding:0;background:none;border:0;border-radius:0;box-shadow:none}
 ${R} [data-sv-part="details"]>div{display:grid;gap:4px;min-width:0}
 ${R} [data-sv-part="details"] dt{font-family:var(--sv-font-mono);font-size:0.6875rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--sv-fg-muted)}
 ${R} [data-sv-part="details"] dd{margin:0;overflow-wrap:anywhere}
@@ -80,6 +82,7 @@ ${R} .strata-art-rose{fill:var(--strata-rose)}
 ${R} .strata-art-butter{fill:var(--strata-butter)}
 ${R} .strata-art-text{fill:var(--strata-on-pastel);font-family:var(--sv-font-mono);font-weight:700}
 ${R} [data-sv-part="form"]{display:grid;gap:0;max-width:min(100%,44rem);min-width:0;padding:20px;background:var(--sv-surface);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-lg);box-shadow:var(--strata-slab-5)}
+${R} [data-sv-part="form"]>[data-sv-part="page-header"]{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--sv-border)}
 ${R} [data-sv-part="form"] fieldset{min-width:0;margin:0 0 16px;padding:12px 16px 4px;border:2px solid var(--sv-border);border-radius:var(--sv-radius-md)}
 ${R} [data-sv-part="form"] legend{padding:0 6px;font-family:var(--strata-font-display);font-weight:700}
 ${R} [data-sv-part="form-actions"]{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:8px;padding:12px 0 4px;background:var(--sv-surface);border-top:1px solid var(--sv-border)}
@@ -90,16 +93,17 @@ ${R} [data-sv-part="home"]>h1{font-size:clamp(2.25rem,1.5rem + 3vw,3.5rem);line-
 ${R} [data-sv-part="home-sections"]{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:20px;margin:16px 0 0;padding:0;list-style:none}
 ${R} [data-sv-part="home-sections"] a{position:relative;display:flex;align-items:flex-end;min-height:96px;padding:16px 18px;background:var(--sv-surface);color:var(--sv-fg);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-lg);box-shadow:var(--strata-slab-5);font-family:var(--strata-font-display);font-size:1.0625rem;font-weight:700;text-decoration:none;overflow:hidden;transition:transform var(--strata-dur-base) var(--strata-ease-standard),box-shadow var(--strata-dur-base) var(--strata-ease-standard)}
 ${R} [data-sv-part="home-sections"] a::before{content:"";position:absolute;inset:0 0 auto;height:10px;border-bottom:2px solid var(--strata-outline);background:var(--strata-lilac)}
-${R} [data-sv-part="home-sections"] a::after{content:"→";content:"→"/"";margin-left:auto;transition:transform var(--strata-dur-base) var(--strata-ease-standard)}
+${R} [data-sv-part="home-sections"] a::after{content:"→";content:"→"/"";margin-inline-start:auto;transition:transform var(--strata-dur-base) var(--strata-ease-standard)}
 ${R} [data-sv-part="home-sections"] a:hover,${R} .strata-card-link:hover{transform:perspective(900px) rotateX(var(--strata-rx,0deg)) rotateY(var(--strata-ry,0deg)) translate(-3px,-3px);box-shadow:var(--strata-slab-7);color:var(--sv-fg)}
 ${R} [data-sv-part="home-sections"] a:hover::after{transform:translate(3px,-3px);color:var(--sv-accent-text)}
 ${cyclePastels('[data-sv-part="home-sections"]>li', '--strata-band')}
 ${R} [data-sv-part="home-sections"]>li a::before{background:var(--strata-band,var(--strata-lilac))}
 ${R} [data-sv-part="palette-list"]{list-style:none;margin:12px -24px 0;padding:6px 12px;max-height:min(420px,50vh);overflow-y:auto;border-top:2px solid var(--strata-outline)}
 ${R} [data-sv-part="palette-list"] [role="option"]{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border:1.5px solid transparent;border-radius:calc(var(--sv-radius-md) - 2px);cursor:pointer;overflow-wrap:anywhere}
+${R} [data-sv-part="palette-list"] [role="option"]:hover{background:var(--sv-surface-subtle);border-color:var(--sv-border)}
 ${R} [data-sv-part="palette-list"] [aria-selected="true"]{background:var(--strata-hover-fill);color:var(--strata-on-pastel);border-color:var(--strata-outline)}
 ${R} [data-sv-part="palette-group"]{padding:12px 12px 4px;font-family:var(--sv-font-mono);font-size:0.6875rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--sv-fg-muted)}
-${R} [data-sv-part="palette-hint"]{margin-left:auto;font-family:var(--sv-font-mono);font-size:var(--sv-font-size-sm)}
+${R} [data-sv-part="palette-hint"]{margin-inline-start:auto;font-family:var(--sv-font-mono);font-size:var(--sv-font-size-sm)}
 ${R} [data-sv-part="palette-list"]+[role="status"]{padding:8px 0 0;font-size:var(--sv-font-size-sm);color:var(--sv-fg-muted)}
 ${R} .strata-dialog [role="combobox"]{min-height:48px;font-size:1rem;font-weight:500}
 ${R} [data-sv-part="shortcuts"]{display:grid;gap:2px;margin:0}
@@ -115,5 +119,11 @@ ${R} [data-sv-part="form"],${R} [data-sv-part="details"]{padding:24px}
 }
 @media (max-width:40rem){
 ${R} [data-sv-part="palette-list"]{margin-left:-20px;margin-right:-20px}
+${R} [data-sv-part="filters"] form{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+${R} [data-sv-part="filters"] .strata-control,${R} [data-sv-part="filters"] .strata-select{width:100%;max-width:none}
+${R} [data-sv-part="filters"] .strata-select{display:flex}
+${R} [data-sv-part="filters"] form>.strata-btn,${R} [data-sv-part="filters"] p{grid-column:1/-1;justify-self:start}
+${R} [data-sv-part="toolbar"]>div:first-child{flex-basis:100%;max-width:none}
+${R} [data-sv-part="pagination"]>span:last-child{margin-inline-start:0;flex-basis:100%}
 }
 `
