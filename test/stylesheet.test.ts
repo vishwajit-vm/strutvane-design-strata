@@ -101,7 +101,7 @@ describe('the stylesheet', () => {
 
   it('declares the dark re-points on the same element as the theme attribute', () => {
     expect(STRATA_STYLESHEET).toContain(
-      `${ROOT}[data-sv-theme="dark"]{--strata-outline:var(--sv-fg-muted);`,
+      `${ROOT}[data-sv-theme="dark"]{--strata-outline:var(--sv-input);`,
     )
   })
 

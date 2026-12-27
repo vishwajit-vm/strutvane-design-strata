@@ -102,7 +102,7 @@ describe('keyframes (spec §7.3)', () => {
   it('has no colour literal: ping and heal fade from the success role', () => {
     expect(KEYFRAMES_CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i)
     expect(STRATA_KEYFRAMES['strata-ping']).toContain('var(--strata-ping)')
-    expect(STRATA_KEYFRAMES['strata-heal']).toContain('var(--strata-slab-5)')
+    expect(STRATA_KEYFRAMES['strata-heal']).toContain('var(--strata-elev-surface)')
   })
 
   it('every animation in the stylesheet names a keyframe Strata defines', () => {

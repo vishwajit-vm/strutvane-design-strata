@@ -221,11 +221,87 @@ the base-select block). Strata uses no `color-mix()`, container queries or `@lay
 10. **Gallery limits:** popovers (Columns), toasts and the drawer's scrim can't be opened in the
    static gallery (no React handlers); their CSS was reviewed, not clicked.
 
+## Design pass 2026-12-27 (senior-designer review, visual loop)
+
+Rendered the 9 `@strutvane/ui` reference screens in both themes (a per-screen static page each,
+`renderReferenceScreen` + the stylesheet + the fonts as data URLs), screenshot with headless Edge
+at 375 (inside an exact-width iframe: headless Edge won't open a window under ~500 px), 768, 1280
+and 1440 px, read, fixed, repeated. Shots (not committed): `packages/_work/strata-shots/before/`,
+`after1/` (ui 0.5.0) and `hooks052/` (ui 0.5.2 build from `feat/strata-followups` eec0c37);
+`exp/` holds the dark-slab experiments. The harness is `strata-shots/zz-preview.test.tsx` and
+`shoot.sh` (copy the test into `test/` to run it; never commit it).
+
+**Critique (before)**
+- Every sheet carried the 6 px pop slab (cards, tables, forms, details; 12 px dialogs, 8 px auth
+  card): the page spoke at one volume and the slabs competed with the data.
+- Dark: chalk outlines over graphite slabs were two concentric tones that read as a soft glow, not
+  a crisp edge. The current sidebar page was a 240 px cream bar, the brightest thing on screen;
+  the palette's chosen row a full-width butter bar.
+- Dashed lines in three places meaning three things: disabled buttons (the sign-in button looked
+  unfinished), the filter bar (read as a drop zone), read-only fields.
+- Table: a stray grey caption repeating the heading; row actions in bold ink outweighed the data;
+  the actions column floated mid-row.
+- Detail and form pages: the Back button sat inline before the `<h1>`, so titles jumped off the
+  content edge between list and record pages and the bold "Back" competed with the title.
+- Small caps tracked at 0.14em (letters fell apart at 11 px), declared six times; the result count
+  was a sentence set in mono.
+
+**Changed (each with a test in `test/design-pass.test.tsx`)**
+1. Elevation by role (`ELEVATION`, `--strata-elev-*`): controls 3 px, page surfaces 4 px, account
+   card 6 px, dialogs and the drawer 8 px; a lifted tile 2 px + 6 px slab. Flourish blocks keep
+   theirs (drawings, not surfaces).
+2. Dark outlines and slabs in one stone tone (`--sv-input`, `#8f887b`, 5.6:1 on the ground); the
+   theme's `shadow.sm/pop` follow. Light unchanged (ink + ink).
+3. Dark persistent selection: `--strata-selected-fill/-fg` (butter in light, muted in dark) for
+   the palette's chosen row; the dark current nav page is a muted pill.
+4. Disabled buttons and file buttons: hairline `border` outline, no dashes.
+5. Filter bar and screen filters: a quiet tray (`surface-subtle`, 2 px `border`), no dashes.
+6. Table: caption visually hidden (kept for screen readers); row actions `fg-muted` 600; actions
+   column end-aligned (`:has()`).
+7. PageHeader slot: a top line with back + hairline + breadcrumbs, then title and actions; the
+   back stays 44 px on coarse pointers, also inside ui 0.5.2's tooltip anchor.
+8. `CAPS_LABEL` + `--strata-track-caps` (0.1em): one declaration for every small-caps label.
+9. The result count in the text face with tabular figures.
+10. ui 0.5.2 hooks (`src/styles/newer-hooks.ts`, plus `select-button`/`selectedcontent` in the
+    picker block, plus `closeNav` in the Shell slot read through a widened props type): numeric
+    columns end-aligned with tabular figures, enum badges with a hairline in tables, cell values
+    truncated at `min(28rem,70vw)`, the tooltip bubble (ink, `aria-hidden` per ui, a transparent
+    border for forced colours, fade covered by the reduced-motion block), the list viewport bounded
+    from 48 rem for a sticky header, the drawer close button (44 px, hidden from 64 rem), and the
+    closed select's ellipsis. Every rule keys on a hook only ui 0.5.2+ renders (tested), so ui
+    0.5.1 looks exactly as before. Strata's 272 tests also pass with the ui 0.5.2 build swapped
+    into `node_modules` (then restored).
+
+**Gate (2026-12-27, after `npm ci`, agent-reported until the coordinator re-runs it):** `npm run
+ci` green 3× in a row, 273 tests each (249 + 24 new), coverage 98.56 / 93.33 / 97.72 / 100;
+`npm audit --omit=dev` 0 vulnerabilities.
+
+**Security review (2026-12-27, security-reviewer agent on this diff):** nothing above info. The
+new values are frozen constants, `createStrata` still takes only `icons`/`flourish`/`tilt`, no
+`url(`/`@import`, every new rule scoped, `!important` still only in reduced motion, `closeNav`,
+`back` and `breadcrumbs` render as React children. Fixed from its info notes, with tests: print
+now unbounds the list viewport (`max-height:none`, A4 width matches the 48 rem query), and the
+more-contrast disabled-button rule (dead after the dashes went) now gives a `fg-muted` edge. Left
+as is: the tooltip's z-index 60 can paint over the sticky top bar while open (it closes on
+pointer leave, blur and Escape, so it can't hide or spoof a control).
+
+**ui hooks: what is left**
+- Strata does not ship its own `Tooltip` skin: its peer floor (ui 0.5.0) has no `TooltipProps`
+  type, and ui falls back to the plain bubble, which carries `data-sv-part="tooltip"` and so takes
+  Strata's look. Once the peer floor is 0.5.2: add `skins.Tooltip` (a `<span className=
+  "strata-tooltip" {...tooltipProps}>`), move the bubble rule onto it, and read `closeNav` from
+  `ShellProps` directly instead of the widened type.
+- Not visible in the static gallery (no React handlers): the tooltip, the drawer and its close
+  button, the sticky header while scrolling. Their CSS was reviewed, not clicked.
+- `:where(:root[data-sv-theme])` (document colour scheme) needs nothing from a design; items 1, 2,
+  3, 4, 5, 6, 7, 8 and 9 of "Needs `@strutvane/ui`" above are answered by ui#21.
+
 ## Not done / needs the lead
 
-- **Visual check in a browser** (light, dark, 1440 and 375 px, reduced motion; also how the
-  ping/heal fade looks, spec §7.3 unverified): not done in this branch. README has the screenshot
-  plan.
+- **Visual check in a browser:** static screens in both themes at 375/768/1280/1440 px done in
+  the 2026-12-27 design pass (headless Edge). Still open: interactive states in a live app
+  (hover lift, tooltip, drawer, sticky header while scrolling, reduced motion) and how the
+  ping/heal fade looks (spec §7.3 unverified).
 - **npm:** `@strutvane/design-strata` has never been published. The lead sets up the npm trusted
   publisher (or reserves the name) and, after the version PR, `RELEASE_ENABLED=true` (2FA steps).
 - **Tooling:** add the `design-strata` target (see correction 1).

@@ -67,7 +67,7 @@ describe('tokens.css', () => {
     expect(light).toContain('--strata-pill: calc(var(--strata-radius) * 45);')
     expect(light).toContain(`--strata-dur-quick: ${STRATA_MOTION.duration.quick}ms;`)
     expect(light).toContain(`--strata-ease-spring: ${STRATA_MOTION.easing.spring};`)
-    expect(dark).toContain('--strata-outline: var(--strata-fg-muted);')
+    expect(dark).toContain('--strata-outline: var(--strata-input);')
     expect(dark).toContain('--strata-display-accent: var(--strata-accent-hover);')
   })
 

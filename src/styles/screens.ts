@@ -17,7 +17,7 @@
  *
  * @module
  */
-import { DARK, R } from './base.ts'
+import { CAPS_LABEL, DARK, R } from './base.ts'
 import { cyclePastels } from './parts.ts'
 
 /** Styling for admin screens, widgets, charts and many-to-many links. */
@@ -30,16 +30,16 @@ ${R} [data-sv-part="screen-tabs"] ul{display:flex;flex-wrap:wrap;gap:8px;margin:
 ${R} [data-sv-part="screen-tab"]{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border:2px solid var(--strata-outline);border-radius:var(--strata-pill);background:var(--sv-surface);color:var(--sv-fg);font-family:var(--strata-font-display);font-size:0.8125rem;font-weight:700;text-decoration:none;transition:transform var(--strata-dur-quick) var(--strata-ease-standard),background-color var(--strata-dur-quick) var(--strata-ease-standard)}
 ${R} [data-sv-part="screen-tab"]:hover{background:var(--strata-hover-fill);color:var(--strata-on-pastel);transform:translateY(-2px)}
 ${R} [data-sv-part="screen-tab"][aria-current="page"]{background:var(--sv-fg);color:var(--sv-surface);box-shadow:var(--strata-slab-1)}
-${R} [data-sv-part="screen-filters"]{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;padding:12px;background:var(--sv-surface);border:2px dashed var(--sv-input);border-radius:var(--sv-radius-lg)}
+${R} [data-sv-part="screen-filters"]{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;padding:12px;background:var(--sv-surface-subtle);border:2px solid var(--sv-border);border-radius:var(--sv-radius-lg)}
 ${R} [data-sv-part="screen-filters"]>*{min-width:0}
 ${R} [data-sv-part="screen-filters"] .strata-control{width:auto;max-width:14rem}
 ${R} [data-sv-part="screen-filters"] .strata-field{margin:0}
 ${R} [data-sv-part="screen-layout"]{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;min-width:0}
 ${R} [data-sv-part="screen-layout"]:has([data-sv-part="screen-detail"]){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
-${R} [data-sv-part="screen-detail"]{display:grid;gap:12px;min-width:0;padding:20px;background:var(--sv-surface);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-lg);box-shadow:var(--strata-slab-5);overflow-wrap:anywhere}
+${R} [data-sv-part="screen-detail"]{display:grid;gap:12px;min-width:0;padding:20px;background:var(--sv-surface);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-lg);box-shadow:var(--strata-elev-surface);overflow-wrap:anywhere}
 ${R} [data-sv-part="screen-fields"]{display:grid;gap:10px;margin:0}
 ${R} [data-sv-part="screen-field"]{display:grid;gap:4px;min-width:0}
-${R} [data-sv-part="screen-fields"] dt{font-family:var(--sv-font-mono);font-size:0.6875rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--sv-fg-muted)}
+${R} [data-sv-part="screen-fields"] dt{${CAPS_LABEL};color:var(--sv-fg-muted)}
 ${R} [data-sv-part="screen-fields"] dd{margin:0;overflow-wrap:anywhere}
 ${R} [data-sv-part="screen-links"] ul{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0;padding:0;list-style:none}
 ${R} [data-sv-part="screen-link"]{font-size:var(--sv-font-size-sm)}
@@ -75,7 +75,7 @@ ${R} [data-sv-part="chart-svg"] polyline{stroke-width:2.5px;stroke-linecap:round
 ${R} [data-sv-part="chart-svg"] rect{stroke:var(--strata-outline);stroke-width:2px;vector-effect:non-scaling-stroke}
 ${R} [data-sv-part="links"]{display:grid;gap:10px;margin-top:16px;min-width:0}
 ${R} [data-sv-part="links-note"],${R} [data-sv-part="links-count"],${R} [data-sv-part="links-empty"]{font-size:var(--sv-font-size-sm);color:var(--sv-fg-muted)}
-${R} [data-sv-part="links-list"]{display:grid;margin:0;padding:0;list-style:none;background:var(--sv-surface);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-md);box-shadow:var(--strata-slab-5)}
+${R} [data-sv-part="links-list"]{display:grid;margin:0;padding:0;list-style:none;background:var(--sv-surface);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-md);box-shadow:var(--strata-elev-surface)}
 ${R} [data-sv-part="link"]{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:var(--sv-row-height);padding:4px 14px;border-bottom:1px solid var(--sv-border);overflow-wrap:anywhere}
 ${R} [data-sv-part="link"]:last-child{border-bottom:0}
 ${R} [data-sv-part="link-hidden"]{color:var(--sv-fg-muted);font-style:italic}

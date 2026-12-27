@@ -153,9 +153,12 @@ export const strataLight: ThemeTokens = Object.freeze({
 })
 
 /**
- * The dark theme ("ink paper"): ink ground, warm cards, cream text, chalk outlines and graphite
- * slabs. A black slab on an ink page would vanish and a cream one would glare on a dense screen;
- * graphite keeps the "sheet on a sheet" cue calmly (spec §3.3).
+ * The dark theme ("ink paper"): ink ground, warm cards, cream text, and stone outlines with stone
+ * slabs. A black slab on an ink page would vanish and a cream one would glare on a dense screen.
+ * The slab is the SAME stone as the outline (the `input` role, `#8f887b`, 5.6:1 on the ground), so
+ * an outlined sheet and its slab read as one solid object, exactly like ink outline + ink slab in
+ * light. The 2026-12-22 build paired chalk outlines with graphite slabs: two concentric tones that
+ * read as a soft glow, not a crisp edge (design pass 2026-12-27).
  *
  * @example
  * strataDark.color.surface // '#1f1c17'
@@ -163,8 +166,8 @@ export const strataLight: ThemeTokens = Object.freeze({
 export const strataDark: ThemeTokens = Object.freeze({
   color: darkColor,
   shadow: Object.freeze({
-    sm: '3px 3px 0 #4a453c',
-    pop: '6px 6px 0 #4a453c',
+    sm: '3px 3px 0 #8f887b',
+    pop: '6px 6px 0 #8f887b',
   }),
 })
 

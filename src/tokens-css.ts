@@ -17,7 +17,7 @@
 import type { ThemeTokens } from '@strutvane/ui/design'
 import { STRATA_FONTS } from './fonts.ts'
 import { motionDeclarations } from './motion.ts'
-import { DERIVED_DARK, DERIVED_LIGHT, SHAPES, SLABS } from './styles/base.ts'
+import { DERIVED_DARK, DERIVED_LIGHT, ELEVATION, SHAPES, SLABS, TYPE } from './styles/base.ts'
 import {
   STRATA_DEFAULTS,
   STRATA_PALETTE,
@@ -94,6 +94,8 @@ export function buildTokensCss(): string {
     ...recordDeclarations(SHAPES),
     ...recordDeclarations(DERIVED_LIGHT),
     ...recordDeclarations(SLABS),
+    ...recordDeclarations(ELEVATION),
+    ...recordDeclarations(TYPE),
     ...motionDeclarations()
       .split(';')
       .filter((d) => d !== '')

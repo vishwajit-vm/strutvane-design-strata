@@ -41,9 +41,11 @@ Three decisions:
 3. **Orange words are darker than orange fills** in light (`accentText`, 5.85:1 on cream); the
    bright orange is used for words only in dark.
 
-**Dark ("ink paper"):** ink ground, warm `#1f1c17` cards, cream text, chalk `#ada596` outlines and
-graphite `#4a453c` slabs; a lifted element's slab turns orange. No large pastel areas in dark:
-bands shrink to 6 px.
+**Dark ("ink paper"):** ink ground, warm `#1f1c17` cards, cream text, and stone `#8f887b` (the
+`input` role) for both outlines and slabs, so a sheet and its slab read as one solid object, as ink
+does in light (chalk outlines over graphite slabs read as a soft glow); a lifted element's slab
+turns orange. No large bright areas in dark: bands shrink to 6 px, and the current sidebar page
+and the palette's chosen row take a muted fill instead of cream or butter.
 
 **Rules:** colour literals live only in `src/tokens.ts`. Strata's extra colours (outline, slab,
 pastels, hover fill, on-pastel text) are `--strata-*` variables that point at roles
@@ -72,9 +74,14 @@ display steps (`strata-display-xl`, `-l`) are for the sign-in hero and the docs 
 - **Borders:** 2 px ink outline on cards, buttons, top bar, popovers, toasts, chips, badges and
   the sidebar edge; 2 px `--sv-input` on controls; 2.5 px on dialogs and the auth card; 1 px
   `--sv-border` rules between table rows.
-- **Slabs:** `--strata-slab-0` (pressed) … `-8` (dialogs): 2 px chips, 3 px buttons, 4 px top bar
-  and popovers, 6 px cards and tables, 8 px auth card and drawer, 10 px lifted link cards, 12 px
-  dialogs.
+- **Slabs, by role** (`--strata-elev-*`, design pass 2026-12-27): 2 px chips, 3 px controls,
+  4 px page surfaces (`elev-surface`: cards, tables, forms, record details, the top bar, link
+  tiles, popovers), 6 px the account card (`elev-raised`), 8 px dialogs and the drawer
+  (`elev-overlay`). A lifted tile moves 2 px and its slab grows to 6 px (`elev-surface-lift`).
+  When every sheet had a 6 px slab the page shouted at one volume; slabs now rank what floats.
+- **Small caps:** eyebrows, breadcrumbs, table headers, record labels and palette groups share one
+  rule (`CAPS_LABEL`: mono 11 px bold uppercase) and one tracking token, `--strata-track-caps`
+  (0.1em).
 - **Sizes:** 36 px controls, 44 px rows, a 4 px spacing unit, all following `--density`; a 264 px
   sidebar. Card padding 20 px (24 px from 1024 px); gutters 16 / 24 / 32 px.
 - **Layers:** sticky 10, top bar 20, drawer 40 over a 39 scrim, dialog 50, popover 60, toasts 70,
@@ -92,7 +99,7 @@ Tokens (`STRATA_MOTION`): 80 / 150 / 200 / 250 / 320 / 400 / 600 / 900 ms; easin
 |---|---|
 | Buttons | hover: lift 2 px up-left, slab 3 → 5 px; press: sink 2 px, slab 0; 150 ms |
 | Ghost buttons, nav links, tabs | butter fill; nudge 1–2 px |
-| Link cards (home, docs) | lift 3 px, slab 10 px, arrow slides; optional pointer tilt up to 6° |
+| Link cards (home, docs) | lift 2 px, slab 4 → 6 px, arrow slides; optional pointer tilt up to 6° |
 | Chips | hop and tilt -3°, take their pastel, 250 ms bounce; × rotates 90° |
 | Brand mark | one 360° spin, 600 ms spring |
 | Popovers / dialogs / toasts | pop in 200 ms / spring in 400 ms / slide in 400 ms |
@@ -109,15 +116,18 @@ stands still and tilt is not attached.
 
 - **Sidebar:** paper with an ink rule; the spinning brand mark and app name; mono eyebrow group
   labels; pill links that take butter on hover; the current page is an inverted ink pill with a
-  small slab.
+  small slab (in dark a muted pill with the stone outline: a cream bar outshone everything).
 - **Top bar:** a floating outlined pill with a slab; the search trigger is a cream field with a
   `Ctrl K` hint.
-- **Page header:** mono breadcrumbs, a Bricolage title, actions that wrap below on phones.
+- **Page header:** a quiet top line with the back button, a hairline and the mono breadcrumbs,
+  then the Bricolage title and its actions (wrapping below on phones). Every title starts on the
+  content edge; the back button no longer sits before it.
 - **Buttons:** primary orange with ink text, secondary paper, ghost (no outline, no slab), danger.
   A busy button shows a spinner. A **disabled** button of any variant is pressed flat (no slab),
-  muted (`surface-muted` fill, `fg-muted` text, 4.5:1) with a dashed `fg-muted` outline, instead of
+  muted (`surface-muted` fill, `fg-muted` text, 4.5:1) with a hairline `border` outline, instead of
   the spec's 55 % opacity, which turned the primary orange into a washed-out pink (and a muddy
-  brown in dark).
+  brown in dark). Not dashed: dashes read as a placeholder, and the sign-in button (disabled until
+  both fields are filled) looked unfinished.
 - **Inputs:** cream fields with an ink2 outline; focus adds the ring, an orange slab and a 1 px
   lift; errors turn the outline and slab red. Checkboxes are rounded squares (radius capped at
   6 px, so a large `--radius` never makes them look like radios), fill with ink and pop a tick.
@@ -130,13 +140,21 @@ stands still and tilt is not attached.
   rows; a quiet `surface-muted` hover (the spec's `surface-subtle` was 1.02:1 on paper, invisible);
   selection is an accent tint with a 3 px bar. Sortable columns show a faint ↕ until sorted. A
   table wider than its card scrolls inside it, with a 4 px ink edge on the side that has more.
+  The caption is for screen readers only (the heading above says the same); row actions are muted
+  and sit at the end edge. With ui 0.5.2+: numeric columns right-align with tabular figures, enum
+  values are hairline badges, long values end in an ellipsis at 28 rem, and from 48 rem the list
+  is a viewport bounded to the window so its header stays in sight.
+- **Filter bar:** a quiet tray (subtle fill, hairline frame), never a dashed box; the result count
+  is a sentence in the text face.
 - **Badges:** mono uppercase pills with a dot and a word (never colour alone).
-- **Cards and widgets:** paper sheets with a 6 px slab; dashboard widgets carry the pastel bands in
+- **Cards and widgets:** paper sheets with a 4 px slab; dashboard widgets carry the pastel bands in
   order (a header fill in light, a 6 px band in dark); stat values in Bricolage with tabular
   numbers, the change as a pill with an arrow and a signed number.
-- **Dialogs:** a thick sheet with the 12 px slab over a scrim; the command palette has a 48 px
-  input and butter-highlighted options.
-- **Sign-in:** the brand and app name above a thick paper card with an 8 px slab. With
+- **Dialogs:** a thick sheet with the 8 px slab over a scrim; the command palette has a 48 px
+  input and butter-highlighted options (muted in dark).
+- **Tooltips (ui 0.5.2+):** an ink bubble with paper text (cream with ink in dark) 8 px below the
+  control; it fades in only where motion is welcome.
+- **Sign-in:** the brand and app name above a thick paper card with a 6 px slab. With
   `flourish: 'blocks'` and a wide screen, a hero column: a big headline with an animated squiggle
   and six pastel physics blocks.
 - **Empty and error states:** layered illustrations (three pastel sheets with an empty tray, a

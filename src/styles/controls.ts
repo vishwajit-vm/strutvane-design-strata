@@ -7,6 +7,11 @@
  * Controls are cream fields (light) with an `input` outline that reaches 3:1 (WCAG 1.4.11); focus
  * is the ring plus an orange slab and a 1 px lift.
  *
+ * Disabled buttons are a quiet flat pill: muted fill, muted text (4.5:1) and a hairline outline,
+ * with no slab. Not dashed: a dashed outline reads as a placeholder or drop zone, and on the
+ * sign-in card (whose button waits for both fields) it made the most important action look
+ * unfinished. Not opacity: that turned the primary into a washed-out pink.
+ *
  * @module
  */
 import { R } from './base.ts'
@@ -29,7 +34,7 @@ ${R} .strata-btn-sm{min-height:calc(var(--sv-control-height) * 0.8889);padding:0
 ${R} .strata-btn-icon{padding:0;width:var(--sv-control-height);min-width:var(--sv-control-height);border-radius:50%}
 ${R} .strata-btn-icon.strata-btn-sm{width:calc(var(--sv-control-height) * 0.8889);min-width:calc(var(--sv-control-height) * 0.8889)}
 ${R} .strata-btn[aria-pressed="true"]{background:var(--sv-fg);color:var(--sv-surface)}
-${R} .strata-btn:disabled,${R} .strata-btn[aria-disabled="true"],${R} .strata-btn:disabled:hover,${R} .strata-btn[aria-disabled="true"]:hover,${R} .strata-btn:disabled:active,${R} .strata-btn[aria-disabled="true"]:active{background:var(--sv-surface-muted);color:var(--sv-fg-muted);border-color:var(--sv-fg-muted);border-style:dashed;cursor:not-allowed;transform:none;box-shadow:var(--strata-slab-0)}
+${R} .strata-btn:disabled,${R} .strata-btn[aria-disabled="true"],${R} .strata-btn:disabled:hover,${R} .strata-btn[aria-disabled="true"]:hover,${R} .strata-btn:disabled:active,${R} .strata-btn[aria-disabled="true"]:active{background:var(--sv-surface-muted);color:var(--sv-fg-muted);border-color:var(--sv-border);cursor:not-allowed;transform:none;box-shadow:var(--strata-slab-0)}
 ${R} .strata-btn-ghost:disabled,${R} .strata-btn-ghost[aria-disabled="true"],${R} .strata-btn-ghost:disabled:hover,${R} .strata-btn-ghost[aria-disabled="true"]:hover,${R} .strata-btn-ghost:disabled:active,${R} .strata-btn-ghost[aria-disabled="true"]:active{background:transparent;border-color:transparent;color:var(--sv-fg-muted)}
 ${R} .strata-btn[aria-busy="true"]{cursor:progress;transform:none;box-shadow:var(--strata-slab-2)}
 ${R} .strata-spinner{flex:none;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:strata-spin 1s linear infinite}

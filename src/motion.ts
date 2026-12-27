@@ -129,7 +129,7 @@ export const STRATA_KEYFRAMES: Readonly<Record<string, string>> = Object.freeze(
   'strata-shake':
     '25%{transform:translate(-4px) rotate(-1deg)}75%{transform:translate(4px) rotate(1deg)}',
   'strata-heal':
-    '0%{box-shadow:0 0 0 0 var(--strata-heal),var(--strata-slab-5)}to{box-shadow:0 0 0 28px transparent,var(--strata-slab-5)}',
+    '0%{box-shadow:0 0 0 0 var(--strata-heal),var(--strata-elev-surface)}to{box-shadow:0 0 0 28px transparent,var(--strata-elev-surface)}',
   'strata-bob': '50%{transform:translateY(-6px) rotate(-6deg)}',
   'strata-dots': '50%{transform:translateY(-5px)}',
   'strata-blink': '50%{opacity:0}',

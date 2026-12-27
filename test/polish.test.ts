@@ -128,7 +128,7 @@ describe('native control pieces', () => {
 })
 
 describe('states', () => {
-  it('disabled buttons are flat, dashed and muted, not a washed-out orange', () => {
+  it('disabled buttons are flat, quiet and muted, not a washed-out orange', () => {
     const disabled = body(
       CSS,
       `${ROOT} .strata-btn:disabled,${ROOT} .strata-btn[aria-disabled="true"],${ROOT} .strata-btn:disabled:hover,${ROOT} .strata-btn[aria-disabled="true"]:hover,${ROOT} .strata-btn:disabled:active,${ROOT} .strata-btn[aria-disabled="true"]:active`,
@@ -136,7 +136,7 @@ describe('states', () => {
     for (const d of [
       'background:var(--sv-surface-muted)',
       'color:var(--sv-fg-muted)',
-      'border-style:dashed',
+      'border-color:var(--sv-border)',
       'transform:none',
       'box-shadow:var(--strata-slab-0)',
     ])

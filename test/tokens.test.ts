@@ -172,9 +172,11 @@ describe('defaults and scales', () => {
     expect(compact.get('--sv-row-height')).toContain('0.8')
   })
 
-  it('slab shadows are hard and unblurred: ink in light, graphite in dark', () => {
+  it('slab shadows are hard and unblurred: ink in light, stone (the outline colour) in dark', () => {
     expect(strataLight.shadow).toEqual({ sm: '3px 3px 0 #15130f', pop: '6px 6px 0 #15130f' })
-    expect(strataDark.shadow).toEqual({ sm: '3px 3px 0 #4a453c', pop: '6px 6px 0 #4a453c' })
+    expect(strataDark.shadow).toEqual({ sm: '3px 3px 0 #8f887b', pop: '6px 6px 0 #8f887b' })
+    // One tone: the dark slab is the dark input/outline colour, so sheet and slab read as one object.
+    expect(strataDark.shadow.sm.endsWith(strataDark.color.input)).toBe(true)
   })
 
   it('tokens are frozen, so an app cannot mutate the shared design by accident', () => {

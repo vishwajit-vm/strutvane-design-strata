@@ -17,7 +17,8 @@
  * In base-select mode Chromium lays the closed select out as a flex box, so a long choice wraps
  * to a second line (the 4 px block padding keeps it off the outline) instead of ending in an
  * ellipsis; an ellipsis needs a `<button><selectedcontent>` inside the select, which only
- * `@strutvane/ui` can render.
+ * `@strutvane/ui` can render. From ui 0.5.2 it does (`[data-sv-part="select-button"]`), and Strata
+ * ends a long choice with an ellipsis; on ui 0.5.1 the selector matches nothing.
  *
  * Strata's picker is a paper sheet with the ink outline and the 4 px popover slab; options are
  * pills that take the butter hover fill (ink on butter, 14.3:1 in both themes), the chosen option
@@ -34,6 +35,8 @@ export const SELECT_PICKER_CSS: string = `@supports (appearance:base-select){
 ${R} .strata-select select,${R} .strata-select select::picker(select){appearance:base-select}
 ${R} .strata-select select{display:flex;align-items:center;min-inline-size:6rem;padding-block:4px}
 ${R} .strata-select select::picker-icon{display:none}
+${R} .strata-select [data-sv-part="select-button"]{display:flex;align-items:center;flex:1;min-inline-size:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start}
+${R} .strata-select selectedcontent{display:block;min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ${R} .strata-select select::picker(select){position-try-order:normal;margin-block:6px;padding:6px;max-block-size:min(20rem,60vh);background:var(--sv-surface);color:var(--sv-fg);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-md);box-shadow:var(--strata-slab-3);scrollbar-width:thin}
 ${R} .strata-select option{display:flex;align-items:center;gap:8px;min-block-size:34px;padding:4px 10px;border-radius:calc(var(--sv-radius-md) - 4px);background:transparent;color:var(--sv-fg);font-weight:500;cursor:pointer;outline:none}
 ${R} .strata-select option::checkmark{order:1;margin-inline-start:auto;font-weight:700}
@@ -62,7 +65,7 @@ ${R} .strata-control::-webkit-search-cancel-button{cursor:pointer}
 ${R} .strata-control[type="file"]{display:flex;align-items:center;padding-block:3px;padding-inline:3px 14px;color:var(--sv-fg-muted);cursor:pointer}
 ${R} input[type="file"]::file-selector-button{min-height:calc(var(--sv-control-height) - 10px);margin-inline-end:12px;padding:0 14px;border:2px solid var(--strata-outline);border-radius:var(--strata-pill);background:var(--sv-surface);color:var(--sv-fg);font-family:var(--strata-font-display);font-size:0.8125rem;font-weight:700;cursor:pointer;transition:background-color var(--strata-dur-base) var(--strata-ease-standard)}
 ${R} input[type="file"]:hover::file-selector-button{background:var(--strata-hover-fill);color:var(--strata-on-pastel)}
-${R} input[type="file"]:disabled::file-selector-button{background:var(--sv-surface-muted);color:var(--sv-fg-muted);border-style:dashed;cursor:not-allowed}
+${R} input[type="file"]:disabled::file-selector-button{background:var(--sv-surface-muted);color:var(--sv-fg-muted);border-color:var(--sv-border);cursor:not-allowed}
 ${R} summary{cursor:pointer}
 ${R} summary::marker{color:var(--sv-fg-muted)}
 ${R} summary:hover::marker{color:var(--sv-fg)}

@@ -36,7 +36,7 @@ const SLAB_VARS = Array.from({ length: 9 }, (_, i) => `--strata-slab-${i}:none;`
 
 /** Coarse pointers: 44 px targets. */
 export const TOUCH_CSS: string = `@media (pointer:coarse){
-${R} .strata-btn,${R} .strata-btn-sm,${R} .strata-control,${R} .strata-nav-link,${R} [data-sv-part="screen-tab"],${R} [data-sv-part="filters"] .strata-btn,${R} .strata-table td .strata-btn-sm,${R} .strata-popover>div,${R} [data-sv-part="palette-list"] [role="option"]{min-height:44px}
+${R} .strata-btn,${R} .strata-btn-sm,${R} .strata-page-header-top [data-sv-part="back"],${R} .strata-control,${R} .strata-nav-link,${R} [data-sv-part="screen-tab"],${R} [data-sv-part="filters"] .strata-btn,${R} .strata-table td .strata-btn-sm,${R} .strata-popover>div,${R} [data-sv-part="palette-list"] [role="option"]{min-height:44px}
 ${R} .strata-btn-icon,${R} .strata-btn-icon.strata-btn-sm{width:44px;min-width:44px}
 ${R} .strata-chip .strata-btn{width:32px;min-width:32px;min-height:32px}
 ${R} .strata-table th button{min-height:40px}
@@ -76,7 +76,7 @@ ${R}{background-image:none}
 ${R} .strata-control,${R} .strata-checkbox input,${R} [data-sv-part="filters"] form,${R} [data-sv-part="screen-filters"]{border-color:var(--strata-outline)}
 ${R} .strata-table th,${R} .strata-table td,${R} [data-sv-part="link"],${R} [data-sv-part="shortcuts"]>div,${R} .strata-dialog-footer,${R} [data-sv-part="form-actions"],${R} .strata-card>h2:first-child,${R} .strata-card>h3:first-child,${R} [data-sv-part="form"] fieldset,${R} hr{border-color:var(--sv-input)}
 ${R} .strata-help,${R} .strata-eyebrow,${R} .strata-page-meta,${R} .strata-dialog-description,${R} [data-sv-part="breadcrumbs"] ol,${R} [data-sv-part="breadcrumbs"] a,${R} .strata-table thead th,${R} [data-sv-part="details"] dt,${R} [data-sv-part="empty"],${R} ::placeholder{color:var(--sv-fg)}
-${R} .strata-btn:disabled,${R} .strata-btn[aria-disabled="true"]{border-style:solid}
+${R} .strata-btn:disabled,${R} .strata-btn[aria-disabled="true"]{border-color:var(--sv-fg-muted)}
 }`
 
 /** Right-to-left: mirror what logical properties can't. */
@@ -92,6 +92,7 @@ ${R} .strata-shell-nav,${R} .strata-topbar,${R} .strata-scrim,${R} [data-sv-part
 ${R} .strata-shell{display:block;min-height:0}
 ${R} .strata-shell-body>main{max-width:none;padding:0}
 ${R} .strata-table-scroll{overflow:visible}
+${R} [data-sv-viewport="table"]{max-height:none}
 ${R} .strata-table th,${R} .strata-table td{white-space:normal;height:auto;padding-block:6px}
 ${R} .strata-table thead th{position:static}
 ${R} .strata-table thead{display:table-header-group}

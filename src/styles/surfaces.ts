@@ -5,17 +5,22 @@
  * Paper on cream: every surface has a 2 px outline and a hard slab. Data stays calm: the table
  * frames the data, rows keep hairline rules and a quiet hover (never butter, never motion).
  *
+ * The table's `<caption>` stays for screen readers but is hidden visually: every list already has
+ * a visible heading with the same name right above it, and the caption read as a stray grey word
+ * inside the frame. Row actions are muted (they repeat on every row, so they must not out-shout
+ * the data) and the actions column sits at the end edge, where people look for it.
+ *
  * A table wider than its card scrolls inside it; a 4 px ink edge appears on the side that has
  * more columns (scroll-attached bars under paper covers that scroll with the content), so a phone
  * user can see the table continues. No script, no colour literal.
  *
  * @module
  */
-import { R } from './base.ts'
+import { CAPS_LABEL, R } from './base.ts'
 
 /** Content surfaces and floating layers. */
 export const SURFACES_CSS: string = `
-${R} .strata-card{min-width:0;padding:20px;background:var(--sv-surface);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-lg);box-shadow:var(--strata-slab-5);overflow:hidden}
+${R} .strata-card{min-width:0;padding:20px;background:var(--sv-surface);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-lg);box-shadow:var(--strata-elev-surface);overflow:hidden}
 ${R} .strata-card>h2:first-child,${R} .strata-card>h3:first-child{margin:-20px -20px 16px;padding:16px 20px 12px;font-size:1.0625rem;font-weight:700;line-height:1.25;letter-spacing:-0.01em;border-bottom:1px solid var(--sv-border)}
 ${R} .strata-card>h2:only-child,${R} .strata-card>h3:only-child{margin-bottom:-20px;border-bottom:0}
 ${R} .strata-badge{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:22px;padding:2px 10px;border:1.5px solid var(--strata-outline);border-radius:var(--strata-pill);background:var(--sv-surface-muted);color:var(--sv-fg);font-family:var(--sv-font-mono);font-size:0.6875rem;font-weight:700;line-height:1.2;letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap;box-shadow:var(--strata-slab-0)}
@@ -40,13 +45,13 @@ ${R} .strata-alert.strata-tone-danger>.strata-icon{color:var(--sv-danger-text)}
 ${R} .strata-alert.strata-tone-warning>.strata-icon{color:var(--sv-warning-text)}
 ${R} .strata-alert.strata-tone-success>.strata-icon{color:var(--sv-success-text)}
 ${R} .strata-alert.strata-tone-info>.strata-icon{color:var(--sv-accent-text)}
-${R} .strata-table-scroll{position:relative;max-width:100%;overflow-x:auto;background:linear-gradient(to right,var(--sv-surface) 4px,transparent 4px) left/4px 100% no-repeat local,linear-gradient(to left,var(--sv-surface) 4px,transparent 4px) right/4px 100% no-repeat local,linear-gradient(to right,var(--strata-outline) 4px,transparent 4px) left/4px 100% no-repeat scroll,linear-gradient(to left,var(--strata-outline) 4px,transparent 4px) right/4px 100% no-repeat scroll,var(--sv-surface);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-md);box-shadow:var(--strata-slab-5);scrollbar-width:thin}
+${R} .strata-table-scroll{position:relative;max-width:100%;overflow-x:auto;background:linear-gradient(to right,var(--sv-surface) 4px,transparent 4px) left/4px 100% no-repeat local,linear-gradient(to left,var(--sv-surface) 4px,transparent 4px) right/4px 100% no-repeat local,linear-gradient(to right,var(--strata-outline) 4px,transparent 4px) left/4px 100% no-repeat scroll,linear-gradient(to left,var(--strata-outline) 4px,transparent 4px) right/4px 100% no-repeat scroll,var(--sv-surface);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-md);box-shadow:var(--strata-elev-surface);scrollbar-width:thin}
 ${R} .strata-table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--sv-font-size);font-variant-numeric:tabular-nums}
-${R} .strata-table caption{padding:12px 14px;text-align:start;font-size:var(--sv-font-size-sm);color:var(--sv-fg-muted);caption-side:top}
+${R} .strata-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 ${R} .strata-table th,${R} .strata-table td{height:var(--sv-row-height);padding:0 14px;text-align:start;white-space:nowrap;border-bottom:1px solid var(--sv-border)}
 ${R} .strata-table[data-sv-density="compact"] th,${R} .strata-table[data-sv-density="compact"] td{padding:0 10px}
 ${R} .strata-table tbody tr:last-child>*{border-bottom:0}
-${R} .strata-table thead th{position:sticky;top:0;z-index:var(--strata-z-sticky);background:var(--sv-surface-subtle);color:var(--sv-fg-muted);font-family:var(--sv-font-mono);font-size:0.6875rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;border-bottom:2px solid var(--strata-outline)}
+${R} .strata-table thead th{position:sticky;top:0;z-index:var(--strata-z-sticky);background:var(--sv-surface-subtle);color:var(--sv-fg-muted);${CAPS_LABEL};border-bottom:2px solid var(--strata-outline)}
 ${R} .strata-table th button{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 6px;margin:0 -6px;border:0;border-radius:var(--strata-pill);background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
 ${R} .strata-table th button:hover{background:var(--strata-hover-fill);color:var(--strata-on-pastel)}
 ${R} .strata-table th[aria-sort="ascending"],${R} .strata-table th[aria-sort="descending"]{color:var(--sv-fg)}
@@ -60,6 +65,9 @@ ${R} .strata-table tbody tr[aria-selected="true"]:dir(rtl){box-shadow:inset -3px
 ${R} .strata-table td a{color:var(--sv-fg);font-weight:600;text-decoration:none}
 ${R} .strata-table td a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--sv-accent-text)}
 ${R} .strata-table td .strata-btn-sm{min-height:calc(var(--sv-row-height) * 0.65);box-shadow:none}
+${R} .strata-table td .strata-btn-ghost{color:var(--sv-fg-muted);font-weight:600}
+${R} .strata-table td .strata-btn-ghost:hover{color:var(--strata-on-pastel)}
+${R} .strata-table td:last-child:has(>.strata-btn),${R} .strata-table:has(tbody td:last-child>.strata-btn) thead th:last-child{text-align:end}
 ${R} .strata-table td .strata-btn-sm:hover{transform:none;box-shadow:none}
 ${R} .strata-card .strata-table-scroll,${R} [data-sv-part="related"] .strata-table-scroll{border-width:2px;box-shadow:none}
 ${R} .strata-chip{display:inline-flex;align-items:center;gap:2px;max-width:100%;min-height:32px;padding:4px 6px 4px 12px;border:2px solid var(--strata-outline);border-radius:var(--strata-pill);background:var(--sv-surface);color:var(--sv-fg);font-size:0.8125rem;font-weight:600;box-shadow:var(--strata-slab-1);transition:transform var(--strata-dur-chip) var(--strata-ease-bounce),box-shadow var(--strata-dur-chip) var(--strata-ease-bounce),background-color var(--strata-dur-chip) var(--strata-ease-bounce)}
@@ -78,7 +86,7 @@ ${R} .strata-skeleton span:nth-child(4n+2){width:92%}
 ${R} .strata-skeleton span:nth-child(4n+3){width:76%}
 ${R} .strata-skeleton span:nth-child(4n){width:84%}
 ${R} .strata-overlay{position:fixed;inset:0;z-index:var(--strata-z-dialog);display:grid;place-items:start center;padding:max(12vh,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overscroll-behavior:contain;overflow-y:auto;background:var(--sv-overlay);animation:strata-fade var(--strata-dur-base) var(--strata-ease-out)}
-${R} .strata-dialog{width:min(100%,36rem);max-width:100%;max-height:calc(100dvh - 36px);overscroll-behavior:contain;overflow-wrap:anywhere;overflow:auto;padding:24px;background:var(--sv-surface);color:var(--sv-fg);border:2.5px solid var(--strata-outline);border-radius:calc(var(--sv-radius-lg) + 4px);box-shadow:var(--strata-slab-8);outline:none;animation:strata-modal-in var(--strata-dur-modal) var(--strata-ease-modal)}
+${R} .strata-dialog{width:min(100%,36rem);max-width:100%;max-height:calc(100dvh - 36px);overscroll-behavior:contain;overflow-wrap:anywhere;overflow:auto;padding:24px;background:var(--sv-surface);color:var(--sv-fg);border:2.5px solid var(--strata-outline);border-radius:calc(var(--sv-radius-lg) + 4px);box-shadow:var(--strata-elev-overlay);outline:none;animation:strata-modal-in var(--strata-dur-modal) var(--strata-ease-modal)}
 ${R} .strata-dialog-sm{width:min(100%,28rem)}
 ${R} .strata-dialog-lg{width:min(100%,52rem)}
 ${R} .strata-dialog-title{margin-bottom:8px}
