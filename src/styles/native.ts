@@ -17,8 +17,8 @@
  * In base-select mode Chromium lays the closed select out as a flex box, so a long choice wraps
  * to a second line (the 4 px block padding keeps it off the outline) instead of ending in an
  * ellipsis; an ellipsis needs a `<button><selectedcontent>` inside the select, which only
- * `@strutvane/ui` can render. From ui 0.5.2 it does (`[data-sv-part="select-button"]`), and Strata
- * ends a long choice with an ellipsis; on ui 0.5.1 the selector matches nothing.
+ * `@strutvane/ui` can render. ui 0.5.2, Strata's peer floor, does
+ * (`[data-sv-part="select-button"]`), and Strata ends a long choice with an ellipsis.
  *
  * Strata's picker is a paper sheet with the ink outline and the 4 px popover slab; options are
  * pills that take the butter hover fill (ink on butter, 14.3:1 in both themes), the chosen option

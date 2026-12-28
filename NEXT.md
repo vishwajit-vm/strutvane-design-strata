@@ -285,16 +285,54 @@ more-contrast disabled-button rule (dead after the dashes went) now gives a `fg-
 as is: the tooltip's z-index 60 can paint over the sticky top bar while open (it closes on
 pointer leave, blur and Escape, so it can't hide or spoof a control).
 
-**ui hooks: what is left**
-- Strata does not ship its own `Tooltip` skin: its peer floor (ui 0.5.0) has no `TooltipProps`
-  type, and ui falls back to the plain bubble, which carries `data-sv-part="tooltip"` and so takes
-  Strata's look. Once the peer floor is 0.5.2: add `skins.Tooltip` (a `<span className=
-  "strata-tooltip" {...tooltipProps}>`), move the bubble rule onto it, and read `closeNav` from
-  `ShellProps` directly instead of the widened type.
-- Not visible in the static gallery (no React handlers): the tooltip, the drawer and its close
-  button, the sticky header while scrolling. Their CSS was reviewed, not clicked.
-- `:where(:root[data-sv-theme])` (document colour scheme) needs nothing from a design; items 1, 2,
-  3, 4, 5, 6, 7, 8 and 9 of "Needs `@strutvane/ui`" above are answered by ui#21.
+Items 1–9 of "Needs `@strutvane/ui`" above are answered by ui#21, released as ui 0.5.2.
+
+## ui 0.5.2 adoption 2026-12-28 (ui 0.5.2 live on npm since 2026-12-28)
+
+- **Versions:** devDependency `@strutvane/ui` 0.5.0 → **0.5.2** (exact), `@strutvane/framework`
+  0.5.0 → **0.5.8** (npm `latest`, checked with `npm view` on 2026-12-28). Lockfile: every entry
+  resolved from registry.npmjs.org with an integrity hash; `allowScripts` unchanged (same esbuild
+  and fsevents versions); `npm audit --omit=dev` 0 vulnerabilities.
+- **Peer range `^0.5.2`** (was `^0.5.0`): Strata now styles the 0.5.2 hooks as part of its look
+  (numeric alignment, enum badges, truncation, viewport, drawer close, select content) and ships a
+  `Tooltip` skin typed by ui 0.5.2's `TooltipProps`; on 0.5.0/0.5.1 lists would silently lose
+  that look. Strata has never been published, so no user is cut off.
+- **Tooltip skin** (`src/skins/overlays.tsx`, registered in `createStrata`): spec §8.11 values
+  (ink slip, paper text, Inter 600 0.8125rem, 8 × 12 px padding, radius `--sv-radius-md`, 6 px
+  rise + fade over 200 ms via the new `strata-tip-in` keyframe, still under reduced motion, a
+  transparent border that shows under forced colours). A `className` from ui is merged, never
+  replaces Strata's class. Rule keyed on `.strata-tooltip`, not ui's fallback bubble.
+- **`closeNav`** read from ui's `ShellProps` directly (the widened type is gone).
+- **Fixed a dead rule:** record values of numeric types were meant to get tabular figures through
+  `details>div[data-sv-align="end"]`, but ui 0.5.2 puts only `data-sv-type` on record fields, so
+  it never matched. Now one root-scoped selector per numeric type (not `:is(a,b)`: comma-splitting
+  tools would see unscoped pieces). `NUMERIC_FIELD_TYPES` is tested equal to ui's `NUMERIC_TYPES`.
+- **Document theme:** nothing to add in Strata (ui writes `color-scheme` + Strata's `bg` on
+  `:root[data-sv-theme]`); tests prove the exact light/dark grounds, that `documentTheme: false`
+  writes no `:root` rule, that the provider keeps `<html data-sv-theme>` in step, and that Strata's
+  stylesheet never targets `:root`/`html`.
+- **`customPropertiesFor`** now skips at-rules (ui 0.5.2); Strata's print block still writes on
+  `[data-sv-theme]`, and a test proves no print value reaches the screen tokens.
+- **`isSafeCssValue`** (stricter in 0.5.2): every Strata colour, shadow, size and font value passes
+  (tested directly, besides `defineDesign`'s own check).
+- **Tests:** new `test/ui-hooks.test.tsx` renders the real ui 0.5.2 reference list and record
+  screens and checks each hook rule with `element.matches()` against the DOM ui renders (Price
+  header + cells end-aligned, Title not; enum cells are Strata badges; every `cell-value` span is
+  truncated; the viewport is Strata's focusable table frame with the sticky `<th>`; numeric record
+  values; focusing Back opens Strata's tooltip, blur closes it), plus the skin, drawer close,
+  document theme and value checks.
+- **Gate (2026-12-28, one run under the gate lock and the CPU cap, agent-reported):** `npm run ci`
+  green, 291 tests, coverage 98.58 / 93.37 / 97.76 / 100. After the security review's className
+  fix (+1 test): biome, tsc and the targeted suites re-run green; GitHub CI runs the full matrix.
+- **Security review (security-reviewer agent on this diff):** nothing critical, high or medium.
+  L1 (a ui `className` could replace Strata's tooltip class) fixed with a test; L2 (the bubble
+  takes the pointer, so a click right below it in the moment it is open closes it) kept on
+  purpose for WCAG 1.4.13 and noted in the TSDoc.
+- **Changesets:** the pending `minor` (first release) + `patch` (design pass) still version
+  `0.4.0` → **0.5.0** (`npx changeset status`); both texts now say ui `^0.5.2`. `changeset
+  version` not run.
+- Still not clickable in the static gallery: the tooltip while hovering, the drawer and its close
+  button, the sticky header while scrolling (their markup is now render-tested against real ui).
 
 ## Not done / needs the lead
 

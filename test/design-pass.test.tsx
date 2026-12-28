@@ -1,13 +1,12 @@
 // @vitest-environment jsdom
 /**
  * The design pass (2026-12-27): elevation by role, one-tone dark slabs, quiet states, a cleaner
- * page header and table, and styles for the hooks `@strutvane/ui` 0.5.2 adds. Each test fails
+ * page header and table, and styles for the hooks `@strutvane/ui` 0.5.2 added. Each test fails
  * without its change. The conformance suite still checks contrast, axe and overflow.
  */
 import type { ShellProps } from '@strutvane/ui/design'
 import { checkContrast, findHardCodedColours } from '@strutvane/ui/testing'
 import { cleanup, render, screen } from '@testing-library/react'
-import type { ReactNode } from 'react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { STRATA_STYLESHEET, strata } from '../src/index.ts'
 import { CAPS_LABEL, DERIVED_DARK, ELEVATION, TYPE } from '../src/styles/base.ts'
@@ -177,7 +176,7 @@ describe('page header', () => {
   })
 })
 
-describe('ui 0.5.2 hooks (inert on older ui)', () => {
+describe('ui 0.5.2 hooks', () => {
   const { Shell } = strata.shell
   const base: ShellProps = {
     skipLink: null,
@@ -189,7 +188,7 @@ describe('ui 0.5.2 hooks (inert on older ui)', () => {
   }
 
   it('places the drawer close button inside the drawer, before the sidebar', () => {
-    const props: ShellProps & { readonly closeNav: ReactNode } = {
+    const props: ShellProps = {
       ...base,
       closeNav: (
         <button type="button" data-sv-part="drawer-close" aria-label="Close menu">
@@ -203,12 +202,12 @@ describe('ui 0.5.2 hooks (inert on older ui)', () => {
     expect(nav?.lastElementChild?.tagName).toBe('NAV')
   })
 
-  it('renders nothing extra when ui gives no close button (ui 0.5.1)', () => {
+  it('renders nothing extra while ui gives no close button (the drawer is closed)', () => {
     const { container } = render(<Shell {...base} />)
     expect(container.querySelector('.strata-shell-nav')?.children).toHaveLength(1)
   })
 
-  it('every rule keys on a hook only ui 0.5.2+ renders', () => {
+  it('every rule keys on a ui 0.5.2 hook or Strata’s own tooltip class', () => {
     const selectors = NEWER_HOOKS_CSS.split('\n')
       .filter((line) => line.startsWith(ROOT))
       .map((line) => line.slice(0, line.indexOf('{')))

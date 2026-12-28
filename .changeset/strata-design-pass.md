@@ -9,4 +9,6 @@ Design pass: a calmer, more professional Strata in both themes.
 - Disabled buttons and the filter bar are quiet solid shapes, not dashed boxes; small-caps labels share one tracking token; the result count is set in the text face.
 - Tables hide their duplicate caption visually, mute row actions and put the actions column at the end edge.
 - The page header puts the back button beside the breadcrumbs, so every title starts on the content edge.
-- Styles the hooks `@strutvane/ui` 0.5.2 adds (numeric columns, enum badges, cell truncation, the tooltip bubble, a sticky list header, the drawer close button, the select's chosen value), all inert on ui 0.5.1.
+- Styles the hooks `@strutvane/ui` 0.5.2 adds: numeric columns right-aligned with tabular figures (in lists) and tabular figures on records, enum values as Strata badges (a hairline in tables), long cell values ending in an ellipsis, a sticky list header inside a window-bounded viewport from 48 rem, the drawer's 44 px close button, and the select's chosen value ending in an ellipsis. The page itself (scrollbar, overscroll) follows Strata's theme through ui.
+- Ships its own `Tooltip` skin (spec §8.11): an ink slip with paper text that rises 6 px into place, still under reduced motion and visible under forced colours.
+- Needs `@strutvane/ui` 0.5.2 or later (peer `^0.5.2`).

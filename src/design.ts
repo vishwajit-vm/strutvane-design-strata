@@ -16,7 +16,7 @@ import { Sidebar } from './shell/sidebar.tsx'
 import { createButton } from './skins/button.tsx'
 import { Checkbox, Field, Input, Select, Textarea } from './skins/fields.tsx'
 import { createIcon } from './skins/icon.tsx'
-import { Dialog, Popover, Toast } from './skins/overlays.tsx'
+import { Dialog, Popover, Toast, Tooltip } from './skins/overlays.tsx'
 import { Alert, Badge, Card, Chip, Skeleton, Table } from './skins/surfaces.tsx'
 import { STRATA_STYLESHEET } from './styles/index.ts'
 import {
@@ -181,6 +181,7 @@ export function createStrata(options: StrataOptions = {}): Design {
       Chip,
       Skeleton,
       Icon,
+      Tooltip,
     },
     chartPalette: strataChartPalette,
     illustrations: {

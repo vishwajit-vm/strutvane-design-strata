@@ -103,6 +103,7 @@ Tokens (`STRATA_MOTION`): 80 / 150 / 200 / 250 / 320 / 400 / 600 / 900 ms; easin
 | Chips | hop and tilt -3°, take their pastel, 250 ms bounce; × rotates 90° |
 | Brand mark | one 360° spin, 600 ms spring |
 | Popovers / dialogs / toasts | pop in 200 ms / spring in 400 ms / slide in 400 ms |
+| Tooltips | rise 6 px and fade in, 200 ms |
 | Drawer | slide in 320 ms |
 | Form error | one 350 ms shake |
 | Dashboard widgets | rise 320 ms, staggered 40 ms, first six only |
@@ -141,9 +142,10 @@ stands still and tilt is not attached.
   selection is an accent tint with a 3 px bar. Sortable columns show a faint ↕ until sorted. A
   table wider than its card scrolls inside it, with a 4 px ink edge on the side that has more.
   The caption is for screen readers only (the heading above says the same); row actions are muted
-  and sit at the end edge. With ui 0.5.2+: numeric columns right-align with tabular figures, enum
-  values are hairline badges, long values end in an ellipsis at 28 rem, and from 48 rem the list
-  is a viewport bounded to the window so its header stays in sight.
+  and sit at the end edge. Numeric columns (integer, decimal, money, percent, …) right-align with
+  tabular figures, header included; enum values are hairline badges; long values end in an
+  ellipsis at 28 rem (the full text on hover and for screen readers); and from 48 rem the list is
+  a viewport bounded to the window, so its header stays in sight while the rows scroll.
 - **Filter bar:** a quiet tray (subtle fill, hairline frame), never a dashed box; the result count
   is a sentence in the text face.
 - **Badges:** mono uppercase pills with a dot and a word (never colour alone).
@@ -152,8 +154,14 @@ stands still and tilt is not attached.
   numbers, the change as a pill with an arrow and a signed number.
 - **Dialogs:** a thick sheet with the 8 px slab over a scrim; the command palette has a 48 px
   input and butter-highlighted options (muted in dark).
-- **Tooltips (ui 0.5.2+):** an ink bubble with paper text (cream with ink in dark) 8 px below the
-  control; it fades in only where motion is welcome.
+- **Tooltips:** Strata's own skin: an ink slip with paper text (cream with ink in dark), Inter
+  600 13 px, 8 px below the control; it rises 6 px into place over 200 ms only where motion is
+  welcome, and gains a real border under forced colours.
+- **Drawer close:** on phones and tablets the open drawer starts with a 44 px close button at its
+  top end (the drawer covers the menu button); hidden from 1024 px.
+- **Records:** numeric values keep tabular figures; enum values are full ink badges.
+- **Page ground:** the document itself takes the theme (cream or ink ground, the matching
+  scrollbar), set by ui from Strata's tokens; Strata never styles `html`.
 - **Sign-in:** the brand and app name above a thick paper card with a 6 px slab. With
   `flourish: 'blocks'` and a wide screen, a hero column: a big headline with an animated squiggle
   and six pastel physics blocks.

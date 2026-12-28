@@ -3,7 +3,8 @@
  * root, type), motion (keyframes and the reduced-motion block), shell, the blocks flourish (inert
  * unless `createStrata({ flourish: 'blocks' })` renders it), controls, the browser's native
  * control pieces (the select picker behind `@supports`), surfaces, the behaviour's parts and its
- * admin screens, the hooks newer ui versions add (inert on older ones), then the adaptations
+ * admin screens, the hooks ui 0.5.2 added (typed columns, tooltip, viewport, drawer close), then
+ * the adaptations
  * (touch, narrow phones, forced colours, more contrast,
  * right-to-left, print). `@strutvane/ui` prepends the tokens and the font
  * defaults, so this text holds only rules, and only `var(--sv-*)` / `var(--strata-*)` colours.

@@ -107,9 +107,9 @@ export function motionDeclarations(motion: StrataMotion = STRATA_MOTION): string
 }
 
 /**
- * Every keyframe Strata uses: the spec's (§7.3) exactly, plus the drawer slide and the checkbox
- * tick, which §7.4 describes but §7.3 has no keyframe for. Each name starts with `strata-`, so
- * it never collides with an app's own keyframes.
+ * Every keyframe Strata uses: the spec's (§7.3) exactly, plus the drawer slide, the checkbox
+ * tick and the tooltip rise, which §7.4 and §8.11 describe but §7.3 has no keyframe for. Each
+ * name starts with `strata-`, so it never collides with an app's own keyframes.
  */
 export const STRATA_KEYFRAMES: Readonly<Record<string, string>> = Object.freeze({
   'strata-rise': '0%{opacity:0;transform:translateY(40px) rotate(2deg)}',
@@ -124,6 +124,8 @@ export const STRATA_KEYFRAMES: Readonly<Record<string, string>> = Object.freeze(
   'strata-drawer-in-end': '0%{transform:translateX(100%)}',
   // Not in the portfolio: the checkbox tick (spec §7.4, "scale(.6) → 1").
   'strata-tick': '0%{transform:scale(.6)}',
+  // Not in the portfolio: the tooltip's entrance (spec §8.11, "6 px rise + fade, 200 ms").
+  'strata-tip-in': '0%{opacity:0;transform:translateY(6px)}',
   'strata-squig': 'to{background-position:40px 0}',
   'strata-ping': '0%{box-shadow:0 0 0 0 var(--strata-ping)}to{box-shadow:0 0 0 10px transparent}',
   'strata-shake':

@@ -11,7 +11,7 @@ It implements the [`@strutvane/ui`](https://github.com/vishwajit-vm/strutvane-ui
 every brand hue, no hard-coded colours, axe with 0 violations on the reference screens, and no
 horizontal scroll at 375 px.
 
-> **Status:** `0.5.0` on the core train, for `@strutvane/ui` 0.5 and `@strutvane/framework` 0.5.
+> **Status:** `0.5.0` on the core train, for `@strutvane/ui` 0.5.2+ and `@strutvane/framework` 0.5.
 > Plain 0.x versions (0.5.0, 0.5.1, ...); a minor bump can break before 1.0. Crisp stays the
 > installer's default until ADR-0024 (hub RFC-0028) makes Strata the default.
 
@@ -21,7 +21,9 @@ horizontal scroll at 375 px.
 npm install @strutvane/design-strata
 ```
 
-Peer dependencies: `@strutvane/ui@^0.5.0` and `react@^19.2.0`. Node 24.3 or later. ESM only.
+Peer dependencies: `@strutvane/ui@^0.5.2` and `react@^19.2.0`. Node 24.3 or later. ESM only.
+Strata needs ui 0.5.2 or later: it styles the list, tooltip and drawer hooks that version adds to
+the Design contract, and ships its own `Tooltip` skin.
 
 ## Use
 

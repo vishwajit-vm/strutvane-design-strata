@@ -14,16 +14,8 @@
  * @module
  */
 import type { PageHeaderProps, ShellProps, TopBarProps } from '@strutvane/ui/design'
-import { type ComponentType, type ReactElement, type ReactNode, useRef } from 'react'
+import { type ComponentType, type ReactElement, useRef } from 'react'
 import { usePointerTilt } from '../tilt.ts'
-
-/**
- * The Shell slot's props as `@strutvane/ui` 0.5.2+ passes them: `closeNav` is the drawer's
- * labelled close button, given only while the drawer is open. Strata's peer floor is ui 0.5.0,
- * whose `ShellProps` has no such field, so it is read through this widened type: on older ui it
- * is simply absent and nothing renders.
- */
-type ShellPropsWithClose = ShellProps & { readonly closeNav?: ReactNode }
 
 /** Options for {@link createShell}. */
 export interface ShellOptions {
@@ -33,8 +25,9 @@ export interface ShellOptions {
 
 /**
  * Build the `Shell` slot: skip link, sidebar column, then the body with the top bar and `<main>`.
- * On narrow screens the sidebar is a drawer over a scrim, with the behaviour's close button (ui
- * 0.5.2+) at its top: on a phone the open drawer covers the menu button.
+ * On narrow screens the sidebar is a drawer over a scrim, with the behaviour's close button
+ * (`closeNav`, given only while the drawer is open) at its top: on a phone the open drawer covers
+ * the menu button, so without it the only ways out would be the scrim and Escape.
  *
  * @example
  * const Shell = createShell({ tilt: true })
@@ -43,7 +36,7 @@ export interface ShellOptions {
 export function createShell(options: ShellOptions = {}): ComponentType<ShellProps> {
   const tilt = options.tilt !== false
   // biome-ignore lint/correctness/noComponentHookFactories: built once per design (createStrata), never per render, so its identity is stable.
-  function Shell(props: ShellPropsWithClose): ReactElement {
+  function Shell(props: ShellProps): ReactElement {
     const ref = useRef<HTMLDivElement>(null)
     usePointerTilt(ref, { enabled: tilt })
     return (
