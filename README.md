@@ -1,5 +1,9 @@
 # Strata: `@strutvane/design-strata`
 
+[![npm](https://img.shields.io/npm/v/@strutvane/design-strata)](https://www.npmjs.com/package/@strutvane/design-strata)
+
+**npm:** [`@strutvane/design-strata`](https://www.npmjs.com/package/@strutvane/design-strata) · **Changelog:** [CHANGELOG.md](CHANGELOG.md) · **Docs:** [strutvane-docs.vercel.app](https://strutvane-docs.vercel.app/)
+
 **Bold, clear and clean.** Strata is the official design of
 [Strutvane](https://github.com/vishwajit-vm/strutvane): a warm cream ground, paper sheets with
 2 px ink outlines and hard offset slab shadows, pill-shaped controls, confident Bricolage
