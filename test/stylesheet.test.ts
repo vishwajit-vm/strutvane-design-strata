@@ -167,6 +167,28 @@ const UI_05_PARTS = [
   'link-picker',
 ] as const
 
+/** The declarations of the first rule whose selector is exactly `${ROOT} ${selector}`. */
+function ruleFor(selector: string): string {
+  const head = `${ROOT} ${selector}{`
+  const at = STRATA_STYLESHEET.indexOf(`\n${head}`)
+  if (at < 0) return ''
+  const start = at + 1 + head.length
+  return STRATA_STYLESHEET.slice(start, STRATA_STYLESHEET.indexOf('}', start))
+}
+
+describe('the top bar', () => {
+  // design-strata#12: at 1024px the "Search and commands" pill is ~232px wide; with the Ctrl K
+  // hint its content is ~281px, so the hint was cut by the pill's overflow:hidden.
+  it('drops the shortcut hint when the search pill is too narrow for it', () => {
+    expect(ruleFor('.strata-topbar-search')).toContain('container-type:inline-size')
+    const at = STRATA_STYLESHEET.indexOf('@container')
+    expect(at).toBeGreaterThan(-1)
+    const block = STRATA_STYLESHEET.slice(at, blockEnd(STRATA_STYLESHEET, at))
+    expect(block).toMatch(/^@container \(max-width:\d+rem\)\{/)
+    expect(block).toContain(`${ROOT} .strata-topbar-search kbd{display:none}`)
+  })
+})
+
 describe('the parts ui 0.5 renders', () => {
   it('styles every admin-screen and many-to-many links hook', () => {
     const selectors = ruleSelectors(STRATA_STYLESHEET).join('\n')
@@ -190,6 +212,23 @@ describe('the parts ui 0.5 renders', () => {
     expect(belowDrawer).toContain(
       '[data-sv-part="screen-layout"]:has([data-sv-part="screen-detail"]){grid-template-columns:minmax(0,1fr)}',
     )
+  })
+
+  // design-strata#12: at 1024px a three-column stat card has ~173px of content. The value, at a
+  // viewport-sized 1.75–2.25rem with the card's overflow hidden, was clipped ("32,256.7"), and the
+  // period select, 100% of a shrink-wrapped box, wrapped its label onto two lines.
+  it('scales a stat value to its card and keeps it on one line', () => {
+    const rule = ruleFor('[data-sv-part="widget-value"]')
+    expect(rule).toContain('white-space:nowrap')
+    expect(rule).toMatch(/font-size:clamp\([^)]*cqi[^)]*\)/)
+    expect(rule).not.toMatch(/font-size:[^;]*vw/)
+    expect(ruleFor('[data-sv-part="widget"]')).toContain('container-type:inline-size')
+  })
+
+  it('sizes a widget period select to one line of its options', () => {
+    const rule = ruleFor('[data-sv-part="widget-period"] .strata-select select')
+    expect(rule).toContain('width:auto')
+    expect(rule).toContain('white-space:nowrap')
   })
 
   it('gives charts a height, so the SVG never collapses or overflows', () => {

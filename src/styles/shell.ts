@@ -48,10 +48,13 @@ ${R} .strata-nav-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis
 ${R} .strata-nav-badge{padding:1px 8px;border-radius:var(--strata-pill);background:var(--sv-surface-muted);color:var(--sv-fg);font-family:var(--sv-font-mono);font-size:0.6875rem;font-weight:700;font-variant-numeric:tabular-nums}
 ${R} .strata-topbar{position:sticky;top:12px;z-index:var(--strata-z-topbar);display:flex;align-items:center;gap:8px;min-height:56px;margin:12px 24px 0;padding-block:0;padding-inline:16px 8px;background:var(--sv-surface);border:2px solid var(--strata-outline);border-radius:var(--strata-pill);box-shadow:var(--strata-elev-surface)}
 ${R} .strata-topbar-menu{display:none}
-${R} .strata-topbar-search{flex:1;min-width:0}
+${R} .strata-topbar-search{flex:1;min-width:0;container-type:inline-size}
 ${R} .strata-topbar-search .strata-btn{width:min(480px,50vw,100%);justify-content:flex-start;color:var(--sv-fg-muted);background:var(--sv-bg);border-color:var(--sv-input);box-shadow:none;font-family:var(--sv-font-sans);font-weight:500;overflow:hidden}
 ${R} .strata-topbar-search .strata-btn:hover{background:var(--sv-bg);color:var(--sv-fg);transform:none;box-shadow:none}
 ${R} .strata-topbar-search kbd{margin-inline-start:auto}
+@container (max-width:20rem){
+${R} .strata-topbar-search kbd{display:none}
+}
 ${R} .strata-topbar-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
 ${R} .strata-topbar-actions>span{display:inline-flex;align-items:center;gap:6px;font-size:var(--sv-font-size-sm);color:var(--sv-fg-muted)}
 ${R} .strata-topbar-actions .strata-select select{width:auto}
