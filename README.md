@@ -25,7 +25,7 @@ horizontal scroll at 375 px.
 npm install @strutvane/design-strata
 ```
 
-Peer dependencies: `@strutvane/ui@^0.5.2` and `react@^19.2.0`. Node 24.3 or later. ESM only.
+Peer dependencies: `@strutvane/ui@^0.5.2 || ^0.6.0` and `react@^19.2.0`. Node 24.3 or later. ESM only.
 Strata needs ui 0.5.2 or later: it styles the list, tooltip and drawer hooks that version adds to
 the Design contract, and ships its own `Tooltip` skin.
 

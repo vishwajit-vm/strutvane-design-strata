@@ -54,7 +54,7 @@ Tooling has no `design-strata` sync target yet: the synced files were copied byt
 
 ## Boundaries
 
-- Peers only: `@strutvane/ui` (`^0.5.2`) and `react`. Never import the framework, auth or another design.
+- Peers only: `@strutvane/ui` (`^0.5.2 || ^0.6.0`) and `react`. Never import the framework, auth or another design.
 - Slots never fetch, keep app state or read the manifest; they place what the behaviour hands them.
 - A contract gap is fixed in `@strutvane/ui` (with an RFC), not worked around with private hooks here.
 
