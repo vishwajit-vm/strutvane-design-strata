@@ -185,9 +185,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY
 
 Docs: https://strutvane-docs.vercel.app/ · Hub (blueprint, decisions, roadmap): https://github.com/vishwajit-vm/strutvane
 
+## Author
+
+Strutvane is created and maintained by **Vishwajit Mall** — [@vishwajitvm](https://github.com/vishwajitvm) · vishwajitmall50@gmail.com
+
+Trademarks: see [TRADEMARKS.md](TRADEMARKS.md).
+
 ## Licence
 
-[MIT](LICENSE) © The Strutvane Authors. Fonts: Bricolage Grotesque, Inter and Geist Mono under the
+[MIT](LICENSE) © Vishwajit Mall. Fonts: Bricolage Grotesque, Inter and Geist Mono under the
 SIL Open Font License 1.1 (their licence texts ship in the `@fontsource` packages; when your build
 copies the font files into your app, keep those notices with them, for example in your app's
 third-party licences page). Icons: Tabler Icons, MIT.
