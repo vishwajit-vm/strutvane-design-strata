@@ -134,7 +134,7 @@
       "light",
       "dark"
     ],
-    "compat": "^0.5.0 || ^0.6.0",
+    "compat": "^0.5.0 || ^0.6.0 || ^0.7.0",
     "docs": "https://github.com/vishwajit-vm/strutvane-design-strata#readme"
   },
   "allowScripts": {
