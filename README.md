@@ -15,7 +15,8 @@ It implements the [`@strutvane/ui`](https://github.com/vishwajit-vm/strutvane-ui
 every brand hue, no hard-coded colours, axe with 0 violations on the reference screens, and no
 horizontal scroll at 375 px.
 
-> **Status:** `0.5.0` on the core train, for `@strutvane/ui` 0.5.2+ and `@strutvane/framework` 0.5.
+> **Status:** 0.5.x on the core train, for `@strutvane/ui` 0.5.2+ and `@strutvane/framework` 0.5 to 0.8
+> (`strutvane.compat`: `^0.5.0 || ^0.6.0 || ^0.7.0 || ^0.8.0`).
 > Plain 0.x versions (0.5.0, 0.5.1, ...); a minor bump can break before 1.0. Crisp stays the
 > installer's default until ADR-0024 (hub RFC-0028) makes Strata the default.
 
