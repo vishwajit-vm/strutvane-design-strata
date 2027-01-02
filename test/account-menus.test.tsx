@@ -68,15 +68,23 @@ function rules(css: string): Rule[] {
 
 const ALL = rules(STRATA_STYLESHEET)
 
-/** The rules whose selector matches `el`, in source order. */
+/**
+ * The rules whose selector matches `el`, in source order. Cached per element: jsdom's
+ * `matches` over every rule of the stylesheet is slow, and each check asks for several properties.
+ */
+const matched = new WeakMap<Element, Rule[]>()
 function matching(el: Element): Rule[] {
-  return ALL.filter((r) => {
+  const cached = matched.get(el)
+  if (cached !== undefined) return cached
+  const found = ALL.filter((r) => {
     try {
       return el.matches(r.selector)
     } catch {
       return false
     }
   })
+  matched.set(el, found)
+  return found
 }
 
 /**
@@ -269,7 +277,12 @@ describe('no popover rule turns a named container into a row (design-strata#31)'
     const panel = part(container, 'popover')
     expect(winning(panel, 'display')).toBe('flex')
     expect(winning(panel, 'flex-direction')).toBe('column')
-    for (const option of container.querySelectorAll('[data-sv-part="workspace-option"]')) {
+    // All 50 options share one markup: the current one, one in the middle and the last stand for
+    // the rest (checking every one against every rule is slow in jsdom).
+    const options = [...container.querySelectorAll('[data-sv-part="workspace-option"]')]
+    expect(options).toHaveLength(50)
+    for (const option of [options[0], options[24], options[49]]) {
+      if (option === undefined) throw new Error('missing option')
       expect(winning(option, 'display')).toBe('block')
       expect(winning(option, 'overflow-wrap')).toBe('anywhere')
     }
