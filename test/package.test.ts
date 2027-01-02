@@ -112,7 +112,7 @@ describe('package.json', () => {
       id: 'strata',
       displayName: 'Strata',
       category: 'design',
-      compat: '^0.5.0 || ^0.6.0 || ^0.7.0',
+      compat: '^0.5.0 || ^0.6.0 || ^0.7.0 || ^0.8.0',
     })
     // "default" joins the tags only once ADR-0024 makes Strata the installer's default.
     expect(pkg.strutvane['tags']).not.toContain('default')

@@ -14,6 +14,12 @@
  * more columns (scroll-attached bars under paper covers that scroll with the content), so a phone
  * user can see the table continues. No script, no colour literal.
  *
+ * A popover's bare `<div>` children are item rows (the column picker: a checkbox and its label)
+ * and get the hover row. Children ui names with `data-sv-part` are skipped: since ui 0.6.1 the
+ * workspace switcher and user menu put containers straight under the popover (`workspace-list`,
+ * `user-menu-identity`, `user-menu-items`), and a flex row on those laid 50 workspaces side by
+ * side in a 1,408 px popover (design-strata#31). account-menus.ts lays those parts out.
+ *
  * @module
  */
 import { CAPS_LABEL, R } from './base.ts'
@@ -95,8 +101,8 @@ ${R} .strata-dialog .strata-field:last-child{margin-bottom:0}
 ${R} .strata-dialog-footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--sv-border)}
 ${R} .strata-dialog [type="text"][aria-describedby]{font-family:var(--sv-font-mono)}
 ${R} .strata-popover{position:absolute;z-index:var(--strata-z-popover);min-width:min(220px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:min(420px,70vh);overflow-y:auto;padding:6px;background:var(--sv-surface);border:2px solid var(--strata-outline);border-radius:var(--sv-radius-md);box-shadow:var(--strata-slab-3);animation:strata-pop-in var(--strata-dur-base) var(--strata-ease-spring)}
-${R} .strata-popover>div{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 8px;border-radius:calc(var(--sv-radius-md) - 4px)}
-${R} .strata-popover>div:hover,${R} .strata-popover>div:focus-within{background:var(--strata-hover-fill);color:var(--strata-on-pastel)}
+${R} .strata-popover>div:not([data-sv-part]){display:flex;align-items:center;gap:8px;min-height:32px;padding:0 8px;border-radius:calc(var(--sv-radius-md) - 4px)}
+${R} .strata-popover>div:not([data-sv-part]):hover,${R} .strata-popover>div:not([data-sv-part]):focus-within{background:var(--strata-hover-fill);color:var(--strata-on-pastel)}
 ${R} .strata-popover label{flex:1;cursor:pointer}
 ${R} [data-sv-part="toasts"]{position:fixed;inset-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:var(--strata-z-toast);display:grid;justify-items:end;gap:8px;pointer-events:none}
 ${R} .strata-toast{display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:min(380px,100vw - 36px,100%);padding:10px 14px;background:var(--sv-surface);color:var(--sv-fg);border:2px solid var(--strata-outline);border-radius:calc(var(--sv-radius-md) + 3px);box-shadow:var(--strata-slab-3);font-size:0.84375rem;font-weight:600;line-height:1.4;pointer-events:auto;animation:strata-toast-in var(--strata-dur-modal) var(--strata-ease-spring)}

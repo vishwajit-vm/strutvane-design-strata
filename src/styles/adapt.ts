@@ -36,7 +36,7 @@ const SLAB_VARS = Array.from({ length: 9 }, (_, i) => `--strata-slab-${i}:none;`
 
 /** Coarse pointers: 44 px targets. */
 export const TOUCH_CSS: string = `@media (pointer:coarse){
-${R} .strata-btn,${R} .strata-btn-sm,${R} .strata-page-header-top [data-sv-part="back"],${R} .strata-control,${R} .strata-nav-link,${R} [data-sv-part="screen-tab"],${R} [data-sv-part="filters"] .strata-btn,${R} .strata-table td .strata-btn-sm,${R} .strata-popover>div,${R} [data-sv-part="palette-list"] [role="option"]{min-height:44px}
+${R} .strata-btn,${R} .strata-btn-sm,${R} .strata-page-header-top [data-sv-part="back"],${R} .strata-control,${R} .strata-nav-link,${R} [data-sv-part="screen-tab"],${R} [data-sv-part="filters"] .strata-btn,${R} .strata-table td .strata-btn-sm,${R} .strata-popover>div:not([data-sv-part]),${R} [data-sv-part="palette-list"] [role="option"],${R} [data-sv-part="workspace-option"],${R} [data-sv-part="user-menu-item"]{min-height:44px}
 ${R} .strata-btn-icon,${R} .strata-btn-icon.strata-btn-sm{width:44px;min-width:44px}
 ${R} .strata-chip .strata-btn{width:32px;min-width:32px;min-height:32px}
 ${R} .strata-table th button{min-height:40px}

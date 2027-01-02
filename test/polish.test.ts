@@ -212,7 +212,7 @@ describe('responsive', () => {
       '.strata-control',
       '.strata-nav-link',
       '[data-sv-part="screen-tab"]',
-      '.strata-popover>div',
+      '.strata-popover>div:not([data-sv-part])',
       '[data-sv-part="palette-list"] [role="option"]',
       '.strata-table td .strata-btn-sm',
     ])

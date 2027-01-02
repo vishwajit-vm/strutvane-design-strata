@@ -84,6 +84,11 @@ display steps (`strata-display-xl`, `-l`) are for the sign-in hero and the docs 
   (0.1em).
 - **Sizes:** 36 px controls, 44 px rows, a 4 px spacing unit, all following `--density`; a 264 px
   sidebar. Card padding 20 px (24 px from 1024 px); gutters 16 / 24 / 32 px.
+- **Account popups** (ui 0.6.1+: workspace switcher, user menu): content-sized between 16 and
+  24 rem, never wider than the screen less 32 px; the workspaces are a vertical list that scrolls
+  on its own under the search box, and the user menu is the identity block above a column of
+  36 px rows (44 px on touch). A popover's generic hover row applies only to its bare `<div>`
+  children (the column picker), never to a part ui names (design-strata#31).
 - **Layers:** sticky 10, top bar 20, drawer 40 over a 39 scrim, dialog 50, popover 60, toasts 70,
   skip link 80.
 - **Breakpoints:** below 1024 px the sidebar is a drawer and the top bar full width; from 1024 px
